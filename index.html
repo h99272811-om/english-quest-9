@@ -440,20 +440,98 @@ const mailGoals=[
  [/school|classmate/,/friend|introduce|join|smile/,/study|homework|timetable|revise|lessons/,'اقترح طريقة لتكوين صداقات','وضّح كيف ينظّم دراسته'],
  [/social media|online|internet/,/privacy|private|password|protect|safe/,/stranger|report|block|share|setting|adult|personal/,'اشرح كيف يحمي حسابه','أعطِ مثالًا لحماية خصوصيته']
 ];
+// SAH Sept 2026 pp.25–27,51,53. Local training estimate, best-fit descriptors.
+// Evidence is diagnostic only. No point totals or deductions for word count.
+const sahGrade=9;
 function gradeWriting(j,i,a){
- const text=String(a||'').trim(),story=i===5,low=text.toLowerCase(),words=x=>x.match(/[a-z]+(?:['’][a-z]+)?/g)||[];
- const lines=[...new Set(low.replace(/\s+/g,' ').split(/[.!?;]+/).map(x=>x.trim()).filter(x=>words(x).length>=4))];
- const body=lines.join(' '),[topic,event,action,x,y]=(story?storyGoals:mailGoals)[j];
- const n=words(low).length,rich=words(body).length,unique=new Set(words(body)).size;
- const related=topic.test(body),focus=related&&event.test(body);
- const past=lines.filter(l=>/\b(was|were|had|went|felt|saw|gave|got|took|said|told|made|sent|lost|found|wrote|did|[a-z]{3,}ed)\b/.test(l)).length;
- const advice=/\b(should|could|try|avoid|remember|make sure|keep|suggest|recommend|first|you can|don.t|never|start|check)\b/.test(body);
- const development=lines.length>=5&&rich>=75&&unique>=35&&unique/rich>.25&&/[.!?]/.test(low);
- const reason=j===3?/technology|device|internet|online|app|computer|phone/:/because|so that|will help|can help|useful|will make|this will|helps|this way|you will|you can|so you|to avoid|to protect|so only/;
- const parts=[focus,related&&action.test(body),story?past>=2&&/\b(then|when|after|before|later|finally|while|suddenly|at first|next|during|in the end)\b/.test(body):/^(hi|hello|dear)\b/.test(low)&&/best wishes|regards|take care|see you|yours|love,|write soon|bye/.test(low),story?/happy|felt|glad|reliev|proud|excit|nervous|worried|surpris|afraid|sad|upset|scared/.test(body):advice&&reason.test(body),development];
- const tips=[x,y,story?'رتّب الأحداث بالماضي وروابط الزمن':'ابدأ بتحية واختم بعبارة ودية',story?'عبّر عن شعورك':j===3?'انصح بالاستخدام الواعي للتقنية':'بيّن فائدة النصيحة', 'طوّر الفكرة بجمل متنوعة وتفاصيل محددة'];
- const cap=Math.min(!related?0:!focus?1:!parts[1]?3:5,lines.length,rich<12||unique<8?0:rich<25?1:rich<40?2:rich<60?3:5,story&&!past||!story&&!advice?2:5);
- return {score:Math.min(cap,parts.filter(Boolean).length),parts,tips,n,limited:cap<parts.filter(Boolean).length}
+ const raw=String(a??'').trim(),n=raw.split(/\s+/).filter(Boolean).length;
+ const report=i===5&&sahGrade===8,story=i===5&&!report;
+ const target=sahGrade===8?80:100;
+ const text=raw.replace(/[’]/g,"'").replace(/\s+/g,' '), low=text.toLowerCase();
+ const words=x=>x.match(/[a-z]+(?:'[a-z]+)?/gi)||[];
+ const chunks=text.split(/[.!?;]+(?:\s+|$)/).map(v=>v.trim()).filter(v=>words(v).length>=3);
+ const lines=[...new Set(chunks.map(v=>v.toLowerCase().replace(/[^\w%' ]/g,'').trim()))];
+ const body=lines.join('. '),wc=words(body),distinct=new Set(wc).size;
+ const repeated=chunks.length>lines.length*1.4||wc.length>12&&distinct/wc.length<.28;
+ const past=/\b(was|were|had|went|felt|saw|gave|got|took|said|told|made|sent|lost|found|wrote|did|came|ran|broke|met|knew|tried|[a-z]{3,}ed)\b/;
+ const advice=/\b(should|could|try|avoid|remember|make sure|keep|suggest|recommend|you can|don't|do not|never|start|check|use|join|talk|choose|ask|set|practise|compare|contact|wear|save|read|create|give|take|smile|share|make|put|buy|turn|invite|limit|replace|reduce)\b/;
+ const verb=/\b(am|is|are|have|has|be|can|could|should|must|will|would|do|does|chose|choose|shows?|prefer|need|want|think|know|hope|like|believe|helps?|makes?|use|say|feel|enjoy|seems?|means?|suggest|recommend|let|try|compare|ask|spend|save|plan|check|wear|write|keep|take|give|read|drink|join|avoid|call|contact|play|share|buy|put|visit|set|start|find|look|tell|watch|go|create|bring|listen|learn|protect)\b/;
+ const clauses=lines.filter(l=>verb.test(l)||past.test(l)||i===6&&advice.test(l));
+ const errors=body.match(/\b(i is|i are|i has|he are|she are|they is|we is|you is|they was|we was|he have|she have|it have|i were going|did went|didn't went|did not went|should to|can to|must to|students was|students is|students has|i goed|he go to|she go to|i am went)\b/g)||[];
+ const punctuation=(text.match(/[.!?](?=\s|$)/g)||[]).length;
+ const clear=clauses.length>=2&&punctuation>=1;
+ const controlled=clear&&errors.length===0&&punctuation>=3&&chunks.filter(l=>/^[A-Z0-9]/.test(l)).length>=chunks.length*.65;
+ const varied=distinct>=26&&/\b(when|while|because|although|which|who|that|if|before|after|instead|but|so|however|until|also|as|where|to help)\b/.test(body);
+ let related,focus,detail,developed,flow,tip,good;
+ if(report){
+  const found=new Set(),wrong=[];
+  for(const segment of low.split(/\b(?:while|whereas|however|but|and)\b|[.!?;](?!\d)/)){
+   const percentages=[...segment.matchAll(/(-?\d+(?:\.\d+)?)\s*(?:%|per cent\b|percent\b)/g)];
+   for(const p of percentages){
+    const labels=reportFacts93[j].map(([v,pat],idx)=>{
+     const match=new RegExp('\\b(?:'+pat+')','i').exec(segment);
+     if(!match)return null;
+     const gap=segment.slice(Math.min(match.index+match[0].length,p.index+p[0].length),Math.max(match.index,p.index));
+     return /\d|%/.test(gap)?null:{v,idx,d:gap.length}
+    }).filter(Boolean).sort((a,b)=>a.d-b.d);
+    if(!labels.length||labels[0].d>45)continue;
+    if(labels[0].v===Number(p[1]))found.add(labels[0].idx);else wrong.push(labels[0].idx)
+   }
+  }
+  const both=[...found].some(x=>x<3)&&[...found].some(x=>x>=3);
+  related=found.size>0||reportTopics[j].some(v=>low.includes(v))&&/survey|chart|diagram|%|percent|students/.test(low);
+  focus=both&&!wrong.length;
+  detail=found.size>=3;
+  developed=found.size>=5&&/most|least|higher|lower|popular|compared|whereas|while|more than|less than|majority/.test(body);
+  flow=/survey|diagram|chart|asked/.test(body)&&/overall|conclusion|in summary|most|majority|in short/.test(body);
+  tip=wrong.length?'راجع النسبة المرتبطة بالفئة «'+['yes','no','did not know','الخيار الأول','الخيار الثاني','الخيار الثالث','الخيار الرابع','الخيار الخامس'][wrong[0]]+'» في الرسم.':!both?'اذكر نتيجة من كل رسم واربط كل نسبة بفئتها.':!developed?'قارن بين النتيجتين الأعلى والأقل باستخدام while.':'اختم بخلاصة توضّح أبرز ما تكشفه المقارنة.';
+  good='عرض نتائج الرسمين وربطها بتفاصيل ومقارنة';
+ }else if(story){
+  const [topic,event,action,x,y]=storyGoals[j];
+  related=topic.test(body)&&(event.test(body)||action.test(body));
+  const refusal=j===0&&/\b(?:never|did not|didn't|refused to|would not|wouldn't)\s+(?:help(?:ed)?|assist(?:ed)?|solve[d]?)\b/.test(body)&&!/\b(?:later|finally|eventually|but then)\b.{0,45}\bhelped\b/.test(body);
+  focus=related&&event.test(body)&&!refusal;
+  detail=focus&&action.test(body)&&lines.some(l=>action.test(l)&&past.test(l)&&!/\b(?:never|did not|didn't|couldn't|could not)\s+(?:help|solve|explain|fix|try|go)\b/.test(l));
+  const feeling=/happy|felt|glad|reliev|proud|excit|nervous|worried|surpris|afraid|sad|upset|scared|delighted|grateful|smiled|thrilled|frightened/.test(body);
+  developed=detail&&(j===4||feeling)&&lines.some(l=>/because|so |finally|in the end|learn|realised|realized|after|when|managed|at last|from that day/.test(l));
+  flow=lines.filter(l=>past.test(l)).length>=2&&/\b(then|when|after|before|later|finally|while|suddenly|at first|next|during|in the end|one day|last|first)\b/.test(body);
+  tip=refusal?'وضّح ما فعلته لمساعدة صديقك، فذكر المشكلة وحده لا يحقق المطلوب.':!focus?x+' مع تحديد الزمان أو المكان.':!detail?y+' في جملة تصف ما فعلته.':!flow?'اربط الأحداث زمنيًا وحافظ على زمن الماضي.':!feeling&&j!==4?'صف شعورك بعد الموقف واذكر سببه.':'أضف تفصيلًا يبيّن أثر الحدث في نهاية القصة.';
+  good='ربط الموقف بما حدث بعده وسرد تفاصيل مترابطة';
+ }else{
+  const [topic,event,action,x,y]=mailGoals[j];
+  const greeting=/^(hi|hello|dear|hey|good morning)\b/.test(low);
+  const closing=/best wishes|regards|take care|see you|yours|love,|write soon|bye|all the best|good luck|your friend|best,/.test(low);
+  related=topic.test(body)&&(greeting||closing||/\b(you|your|should|could|recommend|suggest)\b/.test(body)||clauses.some(l=>advice.test(l)));
+  const adviceLines=clauses.filter(l=>advice.test(l));
+  focus=related&&event.test(body)&&adviceLines.length>0;
+  detail=focus&&action.test(body);
+  const explains=sahGrade===9&&j===3?/technology|device|internet|online|app|computer|phone/:/because|so that|will help|can help|useful|will make|this will|helps|this way|you will|you can|to avoid|to protect|so |instead|if |before|when|for example|to make|to save|to keep|to get|to find|to check|to choose|to buy|to explain|to support|to raise|to collect/;
+  developed=detail&&adviceLines.length>=2&&explains.test(body);
+  flow=greeting&&closing&&/you|your/.test(body)&&/first|next|also|finally|then|because|so |if |before|when|and |instead/.test(body);
+  tip=!focus?x+' بنصيحة مباشرة.':!detail?y+'.':!developed?sahGrade===9&&j===3?'اقترح استخدامًا مفيدًا للتقنية في الدراسة.':'بيّن لصديقك كيف تفيده النصيحة مع مثال عملي.':!flow?'راجع التحية والخاتمة واربط النصائح بما يحتاجه صديقك.':'راجع ترتيب النصائح ووضوح فائدتها للقارئ.';
+  good='توجيه نصائح للقارئ وتوضيح فائدتها في رسالة مترابطة';
+ }
+ // Select one descriptive band for the whole response. Blank = unattempted.
+ let score,why;
+ if(!raw){score=0;why='لا توجد محاولة بعد.'}
+ else if(!related||!clauses.length||repeated&&lines.length<=1){
+  score=1;why=!related?'لم يتضح ارتباط النص بالمطلوب.':'لم تظهر أفكار مترابطة تكفي لتوضيح المعنى.';
+ }else if(!focus||repeated||errors.length>=3||!clear&&clauses.length<2){
+  score=2;why=repeated?'التكرار يحدّ من وضوح الأفكار وتطورها.':errors.length>=3?'تكررت أخطاء في بناء الجمل.':'ظهرت فكرة مرتبطة بالمهمة، وتحتاج إلى شرح أوضح.';
+ }else if(!detail||!clear||clauses.length<3||errors.length>=2||!flow&&!developed||!developed&&distinct<20||!varied&&distinct<16){
+  score=3;why='المعنى مفهوم جزئيًا، وما زال تحقيق المطلوب أو تنظيم التفاصيل محدودًا.';
+ }else if(!developed||!flow||!controlled||!varied||clauses.length<5){
+  score=4;why='الغرض واضح عمومًا، ويمكن تحسين '+(!developed?'التفاصيل.':!flow?'الترابط.':!controlled?'ضبط الجمل والترقيم.':'تنوع التعبير.');
+ }else{score=5;why='تظهر في النص مؤشرات على '+good+' مع تنوّع التعبير.'}
+ if(score===5)tip=report?'تحقّق من دقة النسب عند مراجعة الرسمين.':story?'راجع أثر النهاية في القارئ وتناسق زمن الأفعال.':'اقرأ الرسالة من منظور صديقك وتأكد من سهولة تطبيق النصائح.';
+ else if(!raw)tip=report?'ابدأ بجملة تعرّف موضوع الاستطلاع.':story?'ابدأ بتحديد الشخصية والموقف.':'ابدأ بتحية صديقك ثم اذكر سبب الكتابة.';
+ else if(repeated)tip='استبدل الجملة المكررة بتفصيل جديد يخدم الموضوع.';
+ else if(errors.length&&focus)tip='راجع تركيب «'+errors[0]+'» وتحقق من الفعل والفاعل والزمن.';
+ else if(focus&&detail&&!controlled)tip='راجع الحروف الكبيرة وعلامات نهاية الجمل.';
+ return {score,n,target,why,tip,scale:report?5:story?6:4}
+}
+function sahFeedback(r){
+ return '<p>'+esc(r.why)+'</p><p>'+esc(r.tip)+'</p><p>'+r.n+' كلمة · المطلوب في الامتحان '+r.target+' كلمة على الأقل.'+(r.n<r.target?' يمكنك متابعة التدريب بأي طول.':'')+'</p><p>تقدير تدريبي وفق مؤشرات المقياس '+r.scale+' من SAH. يراجع المعلم المعنى ودقة اللغة ويحدد الدرجة النهائية.</p>'
 }
 function renderFeedback(){
  let c=current(),card=$('feedbackCard'),f=$('feedback');card.classList.toggle('empty',!c.checked);f.innerHTML='';if(!c.checked)return;
@@ -463,9 +541,7 @@ function renderFeedback(){
  for(let x of r.items)h+='<details '+(x.ok?'':'open')+'><summary>Q'+x.q+' · '+esc(x.user||'—')+' · '+x.credit+'/1</summary><p>✓ '+esc(x.correct)+'</p><p dir="rtl">'+esc(x.explain.why)+'</p></details>';
  if(d.script)h+='<details><summary>Listening script · نص الاستماع</summary><p style="white-space:pre-line">'+esc(d.script)+'</p></details>'
  }else{
- h+='<div dir="rtl"><b>تقدير تدريبي آلي · '+r.n+' كلمة</b><p>العلامات مؤشرات تدريبية. تعتمد الدرجة على صلة الإجابة بالمطلوب وتطوير الأفكار، ويراجع المعلم المعنى واللغة.</p>';
- let tips=r.tips;
- h+=tips.map((x,i)=>'<p>'+(r.parts[i]?'✓ ':'○ ')+x+'</p>').join('')+(r.n<100?'<p>المطلوب في الورقة 100 كلمة على الأقل. أضف تفاصيل تدعم أفكارك.</p>':'')+'</div>';
+ h+='<div dir="rtl"><b>تقدير الكتابة الشمولي</b>'+sahFeedback(r)+'</div>';
  if(!c.showKey)h+='<p dir="rtl">اضغط «إظهار النموذج» لمقارنة كتابتك بالمثال.</p>';
  else h+='<h3>Sample answer</h3><p style="white-space:pre-line">'+esc(d.sample)+'</p>';
  }
