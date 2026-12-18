@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGLISH QUEST 7 – V2.0 PRO MAX</title>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#102e49"><link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{--bg:#edf3f8;--card:#ffffff;--ink:#14324d;--muted:#5b7389;--line:#d8e3ec;--brand:#0f4c81;--brand-2:#1f7ac0;--accent:#e48a14;--good:#1b8f52;--bad:#c84444;--soft:#f5f9fd;--shadow:0 12px 36px rgba(16,51,80,.10);--radius:22px;}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f3f7fb 0%,#edf3f8 100%);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit} button,select,input,textarea{font:inherit} button{cursor:pointer}
+.container{width:min(1100px,calc(100% - 24px));margin:auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0b2845 0%,#123c66 55%,#19578f 100%);color:#fff;padding:18px 0 24px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.hero:before,.hero:after{content:'';position:absolute;left:-5%;right:-5%;height:80px;border-radius:50%;opacity:.95}
+.hero:before{top:-28px;background:linear-gradient(90deg,#cb2e2e 0 33%,#ffffff 33% 66%,#178a4a 66% 100%);transform:rotate(-1.5deg)}
+.hero:after{bottom:-42px;background:rgba(255,255,255,.10);filter:blur(0.5px)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .95fr;gap:18px;align-items:stretch;padding-top:44px}
+.hero-card,.panel,.paper-card,.answers-card,.action-card,.feedback-card,.stickybar,.mini-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.12)}
+.hero-card{padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:.3px}
+.hero .sub{font-size:18px;opacity:.92;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);font-weight:700}
+.hero-note{background:rgba(255,255,255,.10);padding:14px 16px;border-radius:18px;color:#eef7ff}
+.hero-side{display:grid;gap:14px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat-box{padding:16px;background:#fff;color:var(--ink);border-radius:20px;box-shadow:var(--shadow)}
+.stat-box .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.stat-box .v{font-size:28px;font-weight:800;margin-top:6px}
+.stat-box .s{font-size:13px;color:var(--muted)}
+.main{padding:20px 0 32px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.section-title h2{margin:0;font-size:24px}.section-title p{margin:4px 0 0;color:var(--muted)}
+.models{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.model-card{padding:16px;border-radius:22px;border:2px solid var(--line);background:linear-gradient(180deg,#ffffff,#f6fbff);box-shadow:var(--shadow);text-align:left;transition:.2s transform,.2s border-color,.2s box-shadow}
+.model-card.active{border-color:var(--brand);transform:translateY(-2px)}
+.model-card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.model-letter{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,var(--brand-2),var(--brand));color:#fff;font-size:22px;font-weight:800;box-shadow:0 10px 18px rgba(31,122,192,.28)}
+.model-card .name{font-weight:800;font-size:18px}.model-card .desc{font-size:13px;color:var(--muted)}
+.model-meta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px;color:var(--muted)}
+.model-card .go{margin-top:12px;width:100%;padding:10px 14px;border:0;border-radius:14px;background:#eaf4fb;color:var(--brand);font-weight:700}
+.model-card.active .go{background:var(--brand);color:#fff}
+.panel{padding:18px}.quick-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:16px;align-items:start}
+.skill-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.skill-btn{padding:14px;border-radius:20px;border:2px solid var(--line);background:linear-gradient(180deg,#fff,#f7fbfe);text-align:left;min-height:110px;display:flex;flex-direction:column;gap:8px;position:relative;transition:.2s}
+.skill-btn.active{border-color:var(--brand);box-shadow:0 10px 20px rgba(15,76,129,.14)}
+.skill-btn.done{background:linear-gradient(180deg,#f4fff9,#edf9f3)}
+.skill-btn .icon{width:42px;height:42px;border-radius:14px;background:#ebf5fc;display:grid;place-items:center;font-size:22px}
+.skill-btn.active .icon{background:linear-gradient(180deg,var(--brand-2),var(--brand));color:#fff}
+.skill-btn .name{font-weight:800;font-size:15px;line-height:1.2}.skill-btn .meta{font-size:12px;color:var(--muted)}
+.skill-btn .tick{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:999px;background:var(--good);color:#fff;display:none;place-items:center;font-size:14px}
+.skill-btn.done .tick{display:grid}
+.info-list{display:grid;gap:10px}.info-row{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}.info-row b{display:block}
+.sticky-wrap{position:sticky;top:10px;z-index:20;margin:16px 0}
+.stickybar{padding:14px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid var(--line)}
+.sticky-row{display:grid;grid-template-columns:1.4fr .8fr .9fr .8fr auto;gap:12px;align-items:center}
+.titlebox .eyebrow{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.titlebox .big{font-weight:800;font-size:22px;line-height:1.1;margin-top:4px}
+.counts{display:flex;gap:10px;flex-wrap:wrap}
+.mini-pill{padding:10px 12px;border-radius:16px;background:var(--soft);border:1px solid var(--line);font-weight:700;color:var(--ink)}
+.mini-pill strong{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.timerbox{padding:12px 14px;border-radius:18px;background:#fff7ec;border:1px solid #f3d6ad}
+.timerbox .label{font-size:12px;color:#8a6322;font-weight:700}.timerbox .time{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:#734a07}
+.actions-right{display:flex;justify-content:flex-end}.pause-btn{border:0;background:linear-gradient(180deg,#ff9b18,#ee7f00);color:#fff;font-weight:800;padding:14px 18px;border-radius:16px;min-width:110px}
+.paper-grid{display:grid;grid-template-columns:1fr;gap:16px}.paper-card{padding:18px}
+.paper-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}.paper-head h3{margin:0;font-size:22px}.paper-head p{margin:4px 0 0;color:var(--muted)}
+.audio-wrap{background:linear-gradient(180deg,#f4f9fd,#edf5fb);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:14px}.audio-wrap .hint{font-size:14px;color:var(--muted);margin-bottom:8px}.audio-wrap audio{width:100%}
+.paper-image{border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#f8fbfe}.paper-image img{display:block;width:100%}
+.answers-card{padding:20px}.answers-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}.answers-head h3{margin:0;font-size:26px}.answers-head .small{color:var(--muted)}
+.answer-grid{display:grid;gap:12px}.answer-row{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:12px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#fff,#f8fbfe);border:1px solid var(--line)}
+.answer-row .num{width:48px;height:48px;border-radius:16px;background:#f0f6fb;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--brand)}
+.choice-group{display:flex;gap:10px;flex-wrap:wrap}
+.choice{min-width:58px;padding:13px 16px;border-radius:16px;border:2px solid #bfd0df;background:#fff;color:var(--ink);font-weight:800;transition:.15s}
+.choice.truefalse{min-width:110px}.choice.chosen{background:linear-gradient(180deg,var(--brand-2),var(--brand));color:#fff;border-color:var(--brand)}.choice:focus-visible,.choice:hover{outline:none;transform:translateY(-1px)}
+.fill-row{display:grid;gap:10px}.fill-row label{font-weight:700}
+.fill-input, textarea{width:100%;padding:14px 16px;border:2px solid #c9d7e3;border-radius:18px;background:#fff;color:var(--ink)}
+textarea{min-height:220px;resize:vertical}.wordcount{display:inline-flex;padding:8px 12px;border-radius:14px;background:#eef7ff;border:1px solid #cde2f5;color:var(--brand);font-weight:700}
+.action-card{padding:18px}.action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.btn{padding:15px 16px;border-radius:18px;border:0;font-weight:800}.btn-primary{background:linear-gradient(180deg,#1f7ac0,#0f4c81);color:#fff}.btn-green{background:linear-gradient(180deg,#2cb56a,#187a48);color:#fff}.btn-red{background:linear-gradient(180deg,#e95757,#b33b3b);color:#fff}.btn-light{background:#f4f8fb;color:var(--ink);border:1px solid var(--line)}
+.feedback-card{padding:20px}.feedback-card.empty{display:none}.feedback-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.score-badge{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:18px;background:#edf9f3;color:var(--good);font-weight:800;border:1px solid #c6ebd6}
+.feedback-card pre{white-space:pre-wrap;font:inherit;background:#f4f8fb;padding:16px;border-radius:18px;border:1px solid var(--line)}
+.feedback-summary{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin:12px 0 18px}.summary-box{padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,#f8fbfe,#f2f7fb)}.summary-box h4{margin:0 0 8px;font-size:18px}.summary-box p{margin:0;color:var(--muted)}.status-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-weight:800;margin-top:10px}.status-good{background:#edf9f3;color:#177446;border:1px solid #cbe8d7}.status-mid{background:#fff8e9;color:#8a6418;border:1px solid #efdcae}.status-low{background:#fff0f0;color:#ae3939;border:1px solid #efc6c6}.qcards{display:grid;gap:14px}.qcard{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}.qcard.correct{background:linear-gradient(180deg,#f6fff9,#f1fbf5);border-color:#cfe8d7}.qcard.wrong{background:linear-gradient(180deg,#fff,#fbfbfd)}.qhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.qnum{font-weight:800;font-size:18px}.result-badge{padding:8px 12px;border-radius:999px;font-weight:800}.result-ok{background:#e9f8f0;color:#167244}.result-bad{background:#fff1f1;color:#b13c3c}.ans-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.ans-box{padding:12px;border-radius:14px;border:1px solid var(--line);background:#f8fbfe}.ans-box .label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}.ans-box .value{font-size:18px;font-weight:800}.explain-block{padding:12px 14px;border-radius:14px;background:#fdfaf3;border:1px solid #eedcb0;margin-bottom:12px}.explain-title{font-weight:800;margin-bottom:6px;color:#7b5b16}.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.level-box{padding:12px;border-radius:14px;border:1px solid var(--line);background:#f8fbfe}.level-box .lv{font-size:12px;font-weight:800;color:var(--brand);margin-bottom:6px;text-transform:uppercase}.arabic{direction:rtl}.note{padding:12px 14px;border-radius:14px;background:#fff8ed;border:1px solid #f4ddb4;color:#835a12;margin-top:12px}
+.footer-note{margin-top:20px;color:var(--muted);font-size:14px;text-align:center}.muted{color:var(--muted)}.hidden{display:none !important}
+@media (max-width:980px){.hero-grid,.quick-grid,.sticky-row{grid-template-columns:1fr}.models{grid-template-columns:repeat(2,1fr)}.skill-nav{grid-template-columns:repeat(2,1fr)}.action-grid{grid-template-columns:repeat(2,1fr)}.counts{justify-content:flex-start}}
+@media (max-width:640px){.container{width:min(100% - 16px,1100px)}.hero{padding-bottom:18px}.hero-grid{padding-top:40px}.models{grid-template-columns:1fr 1fr}.model-card{padding:14px}.skill-nav{grid-template-columns:1fr 1fr}.answer-row{grid-template-columns:1fr;gap:10px}.answer-row .num{width:44px;height:44px}.choice{min-width:52px;flex:1 0 28%}.choice.truefalse{flex:1 0 46%}.action-grid{grid-template-columns:1fr}.answers-head,.paper-head,.section-title,.qhead{flex-direction:column;align-items:flex-start}.sticky-wrap{top:6px}.titlebox .big{font-size:19px}.timerbox .time{font-size:20px}.feedback-summary,.ans-pair,.level-grid{grid-template-columns:1fr}}
+
+.hero .panel{color:#14324d}.hero .panel .info-row{color:#14324d;background:#f5f9fd}.hero .panel .info-row b{color:#14324d}.hero-side>.panel{display:none}.sticky-wrap{position:static}.feedback-card{scroll-margin-top:16px}.recovery{padding:16px;background:#eef6fb;border:1px solid #c6dce9;border-radius:18px;margin:14px 0}.recovery button{min-height:44px;margin-top:10px}.level-grid{display:block}.level-box{margin-top:8px}.qcard .ans-box{overflow-wrap:anywhere}.qcard.wrong{border-left:4px solid #b13c3c}.qcard.correct{border-left:4px solid #177446}
+@media(max-width:640px){.hero-grid{padding-top:30px}.hero-card{padding:16px}.stat-box{padding:12px}.hero .badges{gap:6px}.hero .badge{font-size:13px;padding:6px 9px}.sticky-row{grid-template-columns:1fr 1fr}.sticky-row .titlebox,.sticky-row .counts{grid-column:1/-1}.timerbox{padding:8px}.timerbox .label{font-size:11px}.actions-right{grid-column:1/-1}.answer-row{grid-template-columns:40px 1fr;padding:8px}.choice{min-width:40px;padding:10px 6px;min-height:44px}.ans-pair{grid-template-columns:1fr 1fr}.level-grid{display:block}}
+
+body.in-model .hero{display:none!important}.paper-image{position:relative;container-type:inline-size;border-radius:4px}.paper-image img{width:100%;height:auto;display:block}.paper-image .onpaper{position:absolute;z-index:2;margin:0;box-sizing:border-box;touch-action:manipulation}.paper-image button.onpaper{padding:0;border:0;background:transparent;min-height:0;border-radius:6px;transform:translate(-50%,-50%);display:grid;place-items:center}.paper-image button.onpaper:focus-visible{outline:2px solid #0f4c81}.paper-image button.onpaper.chosen{background:#1f7ac01c;outline:2px solid #0f4c81}.paper-image button.onpaper.chosen:after{content:'✓';position:absolute;left:var(--marker-x,50%);top:var(--dot,50%);transform:translate(-50%,-50%);background:#0f4c81;color:white;border-radius:50%;width:clamp(12px,3.1cqw,26px);height:clamp(12px,3.1cqw,26px);font-size:clamp(10px,2.5cqw,20px);display:grid;place-items:center}.paper-image input.onpaper,.paper-image select.onpaper,.paper-image textarea.onpaper{padding:0 3px;border:1px solid #6698b7;border-radius:3px;background:#f1f9ffed;color:#123454;font-size:clamp(10px,2.3cqw,19px);min-height:0;line-height:1.3;resize:none;outline-offset:1px}.paper-image textarea.onpaper{padding:5px;line-height:1.6;min-height:0}.paper-image select.onpaper{padding:0;appearance:none;text-align:center;font-weight:bold}.paper-image input.onpaper:focus,.paper-image textarea.onpaper:focus{background:white}.paper-card{padding:10px}.paper-help{font-size:13px;color:#45617c;text-align:right;margin:5px 0 10px}.paper-scroll{overflow-x:auto}.paper-image.expanded{min-width:650px}.paper-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.paper-tools button{padding:9px;border:1px solid #c4d6e3;border-radius:10px;background:white;color:#14324d}.paper-tools span{font-size:13px;color:#45617c}#answers{display:none}.answers-card{display:none!important}
+
+.exam-nav{background:white;border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:12px}.exam-nav button{min-height:44px}.exam-nav #miniSkills{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.mini-skill{flex:1;min-width:40px;border:1px solid #bccddd;border-radius:10px;background:#f3f7fb;color:#14324d;padding:7px 3px;font-size:12px;font-weight:700}.mini-skill.active{background:#0f4c81;color:white}.mini-skill.done:not(.active){border-color:#258554}.in-exam #modelScreen>section:first-child{display:none}.in-exam .sticky-wrap{position:static}.hero .panel{color:var(--ink)}
+
+.hero{display:none!important}
+.main{padding:12px 0 20px}
+#homeScreen{min-height:calc(100svh - 12px);display:flex;align-items:flex-start}
+.compact-home{width:100%;display:grid;gap:10px}
+.home-top-card{display:grid;grid-template-columns:1.5fr .9fr;gap:10px;padding:16px 18px;border-radius:24px;background:linear-gradient(135deg,#143b63 0%,#1e5b97 100%);color:#fff;box-shadow:0 16px 38px rgba(16,51,80,.20)}
+.home-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);font-weight:700;font-size:14px}
+.home-branding h1{margin:10px 0 6px;font-size:clamp(24px,4.2vw,34px);line-height:1.02;letter-spacing:.4px}
+.home-sub{font-size:15px;opacity:.92}
+.teacher-badge{margin-top:10px;display:inline-block;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:14px}
+.teacher-badge span{font-weight:800}
+.home-progress-box{padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;justify-content:center}
+.home-progress-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.home-progress-value{font-size:28px;font-weight:800;line-height:1.1;margin:8px 0}
+.home-progress-note{font-size:14px;opacity:.95}
+.home-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini-stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;min-height:78px;justify-content:center}
+.mini-stat strong{font-size:24px;color:var(--brand);line-height:1}
+.mini-stat span{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.home-title-row{display:flex;align-items:end;justify-content:space-between;gap:10px;padding:0 2px}
+.home-title-row h2{margin:0;font-size:24px;color:var(--ink)}
+.home-title-row p{margin:2px 0 0;color:var(--muted)}
+.home-inline-tip{padding:8px 12px;border-radius:999px;background:#eef6fd;color:var(--brand);font-weight:700;border:1px solid #d3e6f6;font-size:13px}
+#homeScreen .models{grid-template-columns:repeat(2,1fr);gap:10px}
+#homeScreen .model-card{padding:14px;min-height:132px;border-radius:20px}
+#homeScreen .model-card:last-child{grid-column:1 / -1;max-width:49%;margin-inline:auto;width:100%}
+#homeScreen .model-card .top{align-items:flex-start}
+#homeScreen .model-letter{width:38px;height:38px;border-radius:12px;font-size:18px}
+#homeScreen .model-card .name{font-size:17px;line-height:1.05}
+#homeScreen .model-card .desc{display:none}
+#homeScreen .model-meta{margin-top:8px;font-size:12px}
+#homeScreen .model-card .go{display:none}
+#homeScreen .section-title{display:none}
+@media (max-width:640px){
+  body{font-size:15px}
+  .container{width:min(100% - 12px,1100px)}
+  #homeScreen{min-height:calc(100svh - 8px)}
+  .compact-home{gap:8px}
+  .home-top-card{grid-template-columns:1fr;gap:8px;padding:14px 14px 12px}
+  .home-branding h1{font-size:clamp(20px,8vw,30px)}
+  .home-sub{font-size:14px}
+  .teacher-badge{margin-top:8px;padding:7px 10px;font-size:13px}
+  .home-progress-box{padding:10px 12px;border-radius:16px}
+  .home-progress-value{font-size:22px;margin:6px 0}
+  .home-progress-note{font-size:12px}
+  .home-stats-row{gap:8px}
+  .mini-stat{padding:10px 10px;min-height:66px;border-radius:16px}
+  .mini-stat strong{font-size:20px}
+  .mini-stat span{font-size:11px}
+  .home-title-row h2{font-size:22px}
+  .home-inline-tip{padding:6px 9px;font-size:12px}
+  #homeScreen .models{gap:8px}
+  #homeScreen .model-card{padding:12px;min-height:116px;border-radius:18px}
+  #homeScreen .model-card .name{font-size:15px}
+  #homeScreen .model-meta{font-size:11px;gap:6px}
+}
+
+.result-partial{background:#fff3d4;color:#805500}
+.v9home{width:100%;max-width:650px;margin:auto;display:grid;gap:8px}.v9brand{background:#102e49;color:white;border-radius:18px;padding:14px 16px;text-align:center}.v9brand h1{font-size:clamp(21px,5.5vw,30px);margin:4px 0 2px;line-height:1.15}.v9brand .v9arabicTitle{font-size:clamp(17px,4.8vw,24px);font-weight:800;line-height:1.2;margin:6px 0 8px;color:#f6f8fb}.v9brand small{color:#ead29c;font-weight:700}.v9brand .credit{display:block;margin-top:8px;color:#fff}.v9stats,.v9links{display:flex;gap:6px;justify-content:space-between}.v9stats span{flex:1;text-align:center;font-size:12px;background:white;border:1px solid #d8e3ec;border-radius:10px;padding:6px}.v9progress{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:13px}.v9progress progress{grid-column:1/-1;width:100%;height:8px;accent-color:#226e58}.v9heading{font-size:17px;margin:0;display:flex;justify-content:space-between;align-items:center}.v9heading small{font-size:13px;color:#526b80}#homeScreen .models{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#homeScreen .model-card,#homeScreen .model-card:last-child{grid-column:auto;max-width:none;width:100%;margin:0;min-height:78px;padding:9px;border-radius:13px;transform:none;box-shadow:none;color:#14324d}#homeScreen .model-card .top{justify-content:center;align-items:center;gap:5px}#homeScreen .model-letter{width:29px;height:29px;font-size:17px;border-radius:8px}#homeScreen .model-card .name{font-size:13px}#homeScreen .model-meta{justify-content:center;font-size:12px;margin-top:6px}.v9links button{flex:1;min-height:44px;border:1px solid #cbd9e4;background:white;color:#14324d;border-radius:10px;font-size:13px}.v9home .btn{min-height:44px;padding:8px;font-size:14px}.main:has(#homeScreen:not(.hidden)){padding:8px 0}.main:has(#homeScreen:not(.hidden)) .footer-note{display:none}#homeScreen{min-height:0}.v9group{border:1px solid #d8e3ec;border-radius:14px;padding:10px;margin:7px 0;background:#fff}.v9group h3{font-size:15px;margin:0 0 6px}.v9group>div{display:flex;gap:6px}.v9group button{flex:1;min-height:48px;padding:6px;border:1px solid #cbd9e4;border-radius:9px;background:#eef5fa;color:#14324d;font-size:13px}.v9group button.done{background:#e2f2e9}.v9table{width:100%;border-collapse:collapse;font-size:12px}.v9table th,.v9table td{padding:6px 2px;border-bottom:1px solid #d8e3ec;text-align:center}.v9table button{min-height:44px;width:100%;padding:4px;background:#eef5fa;border:0;border-radius:6px;color:#14324d}.v9reviewrow{margin:8px 0;padding:12px;border:1px solid #d8e3ec;border-radius:12px}.v9reviewrow button{min-height:44px}.qcard.correct{display:none}.showAll9 .qcard.correct{display:block}.onpaper:focus-visible,button:focus-visible{outline:3px solid #d49b36;outline-offset:2px}.v9notice{font-size:13px;color:#526b80}.v9summary{margin:10px 0;padding:10px;border:1px solid #cbd9e4;border-radius:12px} @media(max-height:600px){.v9brand{padding:8px}.v9brand h1{font-size:20px}.v9home{gap:5px}#homeScreen .model-card{min-height:65px}.v9links button{font-size:12px}} 
+
+.skillDash91{padding:12px;margin-top:8px!important}.dashTitle91{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.dashTitle91 h2{font-size:19px;margin:0}.dashTitle91 small{color:#526b80}.dashCount91{font-weight:700}.skillDash91 #skillNav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.skillDash91 .v9group{margin:0;padding:9px;border:1px solid #cddbe5;border-radius:15px;min-width:0;display:flex;flex-direction:column;gap:5px;color:#14324d}.v9group .ghead91{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;line-height:1.15}.ghead91 svg{flex-shrink:0}.gar91{font-size:12px;text-align:left;direction:rtl;color:#435c70}.preview91{width:100%;height:44px;object-fit:contain;background:#fff;border-radius:5px;border:1px solid #dce4eb}.skillDash91 .v9group button{width:100%;min-height:44px;margin:0;padding:5px 7px;border-radius:8px;background:#fff;border:1px solid #c2d2df;text-align:left;color:#14324d;display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:12px}.v9group button small{display:block;font-size:10px;color:#52677b}.v9group button.done{border-color:#438569}.v9group button.review91{border-color:#b77d2b}.dashActions91{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dashActions91 button{font-size:13px;padding:9px;min-height:48px}.dashActions91 small{display:block;font-weight:400}.dashProgress91{font-size:12px;margin:4px 0 9px;display:flex;align-items:center;gap:8px}.dashProgress91 progress{flex:1;min-width:0}.introSteps91{direction:rtl;line-height:1.8;padding-right:24px}.introSteps91 li{margin:8px 0}.introExample91{padding:12px;background:#eff5fa;border-radius:12px;margin:12px 0}.introExample91 p{margin:5px 0}#intro91 h2{font-size:21px;margin-bottom:4px}#intro91 .preview91{height:95px}.mini-skill svg{width:18px;height:18px;vertical-align:middle}#modelScreen>section:first-child{padding:10px 14px;margin-bottom:8px!important}#modelScreen>section:first-child .section-title{display:flex;flex-direction:row;align-items:center;gap:8px}#modelScreen>section:first-child p{display:none}#modelScreen>section:first-child h2{font-size:18px}#backHome{min-width:0!important;padding:9px;font-size:12px;min-height:44px} .in-intro #modelScreen>section:first-child{display:none}
+
+.native92{font-size:clamp(16px,4vw,19px);line-height:1.65;color:#17354e}.native92 .question92{border:1px solid #d4e0e8;border-radius:14px;padding:12px;margin:12px 0;background:white;scroll-margin-top:20px}.native92 .passage92{background:#f4f8fb;padding:16px;border-radius:12px;white-space:pre-line}.native92 .options92{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}.native92 .options92.two{grid-template-columns:repeat(2,1fr)}.native92 button.pick92{border:1px solid #afc4d5;background:white;color:#17354e;border-radius:10px;padding:9px 5px;min-height:48px;overflow-wrap:anywhere;font-weight:600}.native92 .pick92 img{width:100%;aspect-ratio:1.6;object-fit:contain;display:block;border-radius:6px}.native92 button.chosen92{background:#e1eef9;border:2px solid #245e91}.native92 button.good92,.native92 .good92{border:2px solid #258052;background:#eaf8ef}.native92 button.bad92,.native92 .bad92{border:2px solid #b03b3b;background:#fff0f0}.native92 .partial92{border:2px solid #a97817;background:#fff8df}.native92 input,.native92 textarea,.native92 select{width:100%;font:inherit;padding:10px;border:1px solid #a9bdcd;border-radius:10px;background:white;color:#17354e;min-height:48px}.native92 textarea{min-height:260px;resize:vertical}.native92 .flag92{float:right;border:0;background:#edf3f8;color:#264962;border-radius:8px;min-height:44px;padding:6px 9px;font-size:13px}.native92 .flag92[aria-pressed=true]{background:#f8e7bb;color:#68460b}.nav92{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.nav92 button{min-width:44px;min-height:44px;border:1px solid #b8cbd9;border-radius:9px;background:white;color:#17354e}.nav92 button.filled{background:#e1eef9}.nav92 button.flagged{border:2px solid #a97817}.guide92{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.guide92 button,.practice92 button{min-height:44px;border:1px solid #b4c6d4;border-radius:9px;background:white;color:#17354e;padding:7px}.guide92 button[aria-pressed=true]{background:#173c60;color:white}.practice92{background:#f0f6fa;padding:12px;border-radius:12px;margin:10px 0}.practice92 button{margin:4px}.feedback92{font-size:14px;margin-top:6px;color:#174a38}.native92 .chart92{width:100%;height:auto}.native92 .qhead92{display:flow-root}.native92 .question92 p{margin:8px 0}.native92 button:focus-visible{outline:3px solid #a97817}.native92 .passage92 select{display:inline-block;width:auto;min-width:80px;max-width:100%;padding:4px;font-size:inherit}.native92 .source92{font-size:13px;color:#456278}
+
+/* Faithful paper mode: original paper image with calibrated controls. */
+.faithful93{position:relative;container-type:inline-size;width:100%;border:1px solid #d8e3ec;border-radius:5px;overflow:hidden;background:white}.faithful93>img{display:block;width:100%;height:auto}.faithful93 #paperFields{position:absolute;inset:0}.faithful93.expanded{min-width:720px}.paper-scroll{overflow-x:auto;overscroll-behavior-x:contain}.faithful93 .hit93{position:absolute;border:0;padding:0;margin:0;background:transparent;min-height:0;cursor:pointer;touch-action:manipulation;border-radius:3px}.hit93 .oval93{position:absolute;transform:translate(-50%,-50%);border:1px solid #176b70;border-radius:50%;background:#fff;pointer-events:none;box-sizing:border-box}.hit93.chosen93 .oval93{background:#174a70;border-color:#174a70}.hit93.good92 .oval93{background:#237c4c;border-color:#237c4c;box-shadow:0 0 0 1px white}.hit93.bad92 .oval93{background:#b83232;border-color:#b83232}.hit93:focus-visible{outline:2px solid #17689a}.faithful93 .field93{position:absolute;margin:0;min-height:0;border:1px solid #7e9caf;border-radius:2px;background:#ffffffed;color:#12334f;padding:0 2px;font: max(9px,2.35cqw) Arial,sans-serif;box-sizing:border-box;direction:ltr}.faithful93 select.field93{padding:0;text-align:center;font-weight:700;font-size:max(10px,2.6cqw);appearance:none}.faithful93 textarea.field93{resize:none;line-height:1.65;padding:3px 5px;background:#ffffffc9;overflow:auto}.faithful93 .field93.good92{border:2px solid #237c4c;background:#e8f7ec}.faithful93 .field93.bad92{border:2px solid #b83232;background:#fff0f0}.faithful93 .field93.partial92{border:2px solid #a97817;background:#fff7df}.paper93help{font-size:13px;color:#45617c;margin:5px 0 10px}.nav93group{display:flex;flex-wrap:wrap;gap:6px}.nav93item{display:flex;gap:2px}.nav93item button{min-width:36px;min-height:40px}.nav93item .flag93{min-width:32px;color:#87671f;padding:3px}.paper93status{font-size:13px;margin-top:5px;color:#45617c}.faithful93 .field93:focus{outline:2px solid #17689a;z-index:4}
+</style>
+<style>
+#getEQ{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #d7ab4e;background:#ffda88;color:#102e49;font:800 17px/1.35 system-ui;width:100%;padding:6px 10px;border-radius:14px;cursor:pointer}
+#getEQ:hover{background:#ffe4a7}
+#offlineStatus{display:block;font:600 13px/1.5 system-ui;color:#304554}
+#eqDialog{width:min(92vw,390px);padding:20px;border:none;border-radius:18px;background:white;color:#102e49;text-align:right;line-height:1.6}
+#eqDialog::backdrop{background:#102e4999}
+#eqDialog h2{font-size:19px;margin:0}
+#eqDialog p{font-size:15px;margin:10px 0}
+#eqDialog progress{width:100%;accent-color:#176648}
+#eqDialog button{display:block;width:100%;min-height:46px;font:700 15px system-ui;padding:8px;margin-top:9px;border:0;border-radius:10px;background:#123c60;color:white;cursor:pointer}
+#eqDialog form button{background:#edf3f8;color:#102e49}
+#eqDialog button[hidden]{display:none}
+#eqDialog button:disabled{opacity:.6}
+</style>
+<style>
+.eqDownloads{display:grid;grid-template-columns:minmax(0,1fr) minmax(82px,29%);gap:7px}
+.eqDownloads #getEQ{gap:6px;font-size:clamp(13px,3.7vw,17px);padding:6px 3px}
+.eqDownloads #offlineStatus{font-size:12px}
+#pdfOpen,.eqPaper{color:#922534;background:#fff8f6;border:1px solid #dcacac;border-radius:13px;display:flex;justify-content:center;align-items:center;gap:6px;cursor:pointer;font:750 15px/1.4 system-ui;text-decoration:none;min-height:48px}
+#pdfOpen{padding:3px;gap:2px;flex-direction:column;font-size:13px}
+#pdfOpen svg{width:21px;height:23px}
+#pdfOpen:hover,.eqPaper:hover{background:#ffe6e3}
+#pdfMenu{width:min(92vw,380px);padding:20px;border:0;border-radius:19px;text-align:center;color:#102e49}
+#pdfMenu::backdrop{background:#102e4999}
+#pdfMenu h2{font-size:20px;margin:0}#pdfMenu p{font-size:14px;margin:8px 0 14px}
+#pdfMenu a{margin:7px 0;padding:5px 14px;justify-content:space-between}
+#pdfMenu small{font-size:12px;font-weight:600}
+#pdfMenu button{width:100%;min-height:44px;background:#edf3f8;border:none;color:#102e49;border-radius:12px;font-weight:bold;cursor:pointer}
+#pdfCurrent{margin-bottom:10px;flex-wrap:wrap;padding:6px}
+</style><style>.faithful93 input.field93:focus{height:36px!important;z-index:5;font-size:16px;background:white}#feedback details{padding:10px;border-bottom:1px solid #d9e6ef}#feedback summary{cursor:pointer;font-weight:700}#feedback{overflow-wrap:anywhere}@media(max-width:600px){.faithful93:not(.expanded) input.field93{padding-block:5px;transform:translateY(-4px);border-color:transparent;border-bottom-color:#5485a8;background:transparent;min-height:16px}.faithful93 input.field93:focus{background:white!important;border:1px solid #5485a8!important}.faithful93 select.field93{min-height:23px;transform:translateY(-3px)}} </style><style>
+.eqDownloads #getEQ{min-height:54px;gap:8px;font-weight:800}
+#getEQ svg{flex-shrink:0}
+#eqDialog{max-height:90dvh;overflow:auto}
+#saveApp{display:block;background:#ffda88;color:#102e49;text-align:center;padding:12px;border-radius:10px;font-weight:750;text-decoration:none}
+#eqHelp{background:#edf5fb;border-radius:10px;padding:10px}
+#eqHelp:empty{display:none}
+#eqDialog #downloadMsg{font-size:13px}
+</style><style>#sound{display:flex;align-items:center;gap:6px;padding:4px;background:#edf3f8;border-radius:12px}#sound audio{width:100%;min-width:0;height:42px}#track{background:white;border:1px solid #abc;border-radius:9px;color:#123;padding:8px 3px}#paper{overflow-x:auto}.sheet7{position:relative;width:100%;container-type:inline-size}.sheet7>img{width:100%;display:block}.sheet7>*:not(img){position:absolute;margin:0;padding:0;min-height:0!important;font:600 2.6cqw Arial;color:#134365;outline-offset:0;border-radius:3px}.sheet7 button{background:transparent;border:0;cursor:pointer}.sheet7 button:hover{background:#087b9112}.sheet7 button[aria-pressed=true]:before{content:'';position:absolute;width:1.86cqw;height:1.86cqw;border-radius:50%;background:#124360;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #18a6a577}.sheet7 select,.sheet7 input,.sheet7 textarea{border:1px solid #4185a555;background:#bde8ff38;resize:none}.sheet7 textarea{font-weight:400;overflow:auto}.sheet7 input:focus,.sheet7 textarea:focus{background:#fffffff0}.sheet7 button:focus-visible{outline:2px solid teal}.sheet7.zoom{width:max(720px,100%)}#feedback p{margin:6px 0;padding:6px;line-height:1.55}#feedback .no{background:#fff2ec}#feedback .ok{background:#e4f5ee}#miniSkills .mini-skill{min-width:28px!important;font-size:14px;padding:3px}#miniSkills svg{width:17px;height:17px}#feedbackCard.empty{display:none!important}#models{grid-template-columns:repeat(2,1fr)!important}#progressTile9{display:none!important}.paper-card{min-width:0}#tools7{display:flex;justify-content:space-between;align-items:center;padding:4px}#tools7 button{padding:5px 9px;color:#13334d;background:#edf3f8;border:0;border-radius:6px}#eqBar,#eqRetry{display:none}#examScreen *{min-width:0}
+#examScreen .paper-head{display:none}#examScreen .paper-grid{display:block}#examScreen .paper-card,#examScreen .action-card{margin-bottom:10px}#examScreen .sticky-wrap{position:static}#examScreen .stickybar{padding:8px}#examScreen .timerbox .time{font-size:17px}#examScreen .timerbox{padding:5px}#examScreen .titlebox .big{display:none}#examScreen .sticky-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between}#examScreen .titlebox{flex:1}#examScreen .timerbox .label{font-size:10px}#examScreen .timerbox{width:auto}#examScreen .pause-btn{padding:8px;font-size:12px}#examScreen .mini-pill{padding:4px 7px;font-size:12px}#examScreen .actions-right{width:auto}#examScreen .sticky-wrap,#examScreen .paper-grid,#examScreen .exam-nav{margin:5px 0}#examScreen .exam-nav{padding:5px}#examScreen .exam-nav #miniSkills{margin:0;flex:1}#examScreen #backSkills{font-size:12px;min-height:32px;padding:5px}#examScreen .mini-skill{min-height:34px}#examScreen .paper-card{padding:5px}#examScreen .eyebrow{font-size:12px}
+@media(max-width:680px){#examScreen .titlebox{flex-basis:45%}#examScreen .timerbox{flex:1}#examScreen .timerbox .label{line-height:1.1}#examScreen .counts{width:auto}#examScreen .timerbox .time{font-size:15px}#examScreen .exam-nav{display:flex;align-items:center}#examScreen .mini-skill svg,#examScreen .mini-skill br{display:none}#examScreen #miniSkills{gap:2px}}
+#sound select{flex-shrink:0;width:108px}#sound audio{flex:1}
+@media(max-width:760px){#examScreen .sticky-row{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:5px}#examScreen .titlebox{grid-column:1/3}#examScreen .counts{grid-column:3;justify-self:end}#examScreen .timerbox{width:100%}#examScreen .timerbox .label{font-size:0}#examScreen .timerbox .label:after{font-size:11px;content:'Section · القسم'}#examScreen #modelTimer:before{content:''}#examScreen .timerbox:nth-child(4) .label:after{content:'Total · المتبقي'}#examScreen .counts .mini-pill{font-size:10px;padding:3px}#examScreen .actions-right{justify-self:end}}
+@media(max-width:760px){#examScreen .sticky-row .actions-right{grid-column:3!important;grid-row:2;width:auto!important}#examScreen .sticky-row .counts{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end}#examScreen .sticky-row .titlebox{grid-column:1/3}#examScreen .sticky-row .counts .mini-pill{min-width:53px!important}#examScreen .sticky-row .timerbox{grid-row:2}#examScreen .sticky-row .timerbox .label:after{line-height:1.3}}
+</style><style>#models .model-card[data-model="4"]{grid-column:1/-1!important}#models .model-card{min-height:65px!important}#feedback details{padding:10px;line-height:1.65}#feedback summary{cursor:pointer;font-weight:bold}</style></head>
+<body>
+<main class="main container">
+  <div id="homeScreen"><section class="v9home"><header class="v9brand"><small>ENGLISH QUEST 7 · 2026/2027</small><h1>Smart Exam Simulator</h1><div class="v9arabicTitle" dir="rtl">محاكي الاختبارات الذكي</div><div>Semester One · V2.0 PRO MAX</div><small class="credit">Prepared by: T. Hamad Al-Rawahi</small></header><div class="eqDownloads"><button type="button" id="getEQ" dir="rtl" aria-haspopup="dialog">
+<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+<span>تحميل التطبيق والتسجيلات<span id="offlineStatus" role="status">جارٍ التجهيز…</span></span>
+</button>
+<button id="pdfOpen" type="button" aria-haspopup="dialog" aria-label="تنزيل الامتحان PDF" dir="rtl"><svg aria-hidden="true" width="27" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l7 7v18H4V2zM16 2v8h7M13 12v10m-4-4 4 4 4-4"/></svg>الامتحان PDF</button></div>
+<dialog id="pdfMenu" dir="rtl"><h2>نسخ الطلبة</h2><a class="eqPaper" download href="pdf/EQ7_Model_A_Student.pdf">Model A · النموذج A ↓</a><a class="eqPaper" download href="pdf/EQ7_Model_B_Student.pdf">Model B · النموذج B ↓</a><a class="eqPaper" download href="pdf/EQ7_Model_C_Student.pdf">Model C · النموذج C ↓</a><a class="eqPaper" download href="pdf/EQ7_Model_D_Student.pdf">Model D · النموذج D ↓</a><a class="eqPaper" download href="pdf/EQ7_Model_E_Student.pdf">Model E · النموذج E ↓</a><form method="dialog"><button>إغلاق</button></form></dialog><dialog id="eqDialog" dir="rtl" aria-labelledby="eqTitle">
+<h2 id="eqTitle">تحميل التطبيق والتسجيلات</h2>
+<button id="eqInstall" type="button">تثبيت التطبيق</button>
+<p id="eqHelp"></p>
+<p id="eqCount" role="status">جارٍ التحقق من التسجيلات…</p>
+<progress max="60" value="0" id="eqBar" aria-label="ملفات التطبيق المحفوظة"></progress>
+<button id="eqRetry" type="button">استكمال التحميل</button>
+
+<form method="dialog"><button type="submit">إغلاق</button></form>
+</dialog>
+<div class="v9stats"><span>5 Models</span><span>40 Marks</span><span>120 Min</span></div><div class="v9progress"><b>My progress / تقدمي</b><span id="overallStatus">0 / 35</span><progress id="homeProgress" max="35" value="0"></progress></div><h2 class="v9heading">Choose a model <small>اختر النموذج</small></h2><section class="models" id="models"></section><button id="continue9" class="btn btn-primary">Continue practice · استكمال التدريب</button><div class="v9links"><button id="clinic9">عيادة الأخطاء</button><button id="map9">خريطة التقدم</button></div><div class="v9links"><button id="backup9">حفظ نسخة احتياطية</button><button id="restore9">استعادة</button><input id="restoreFile9" type="file" accept="application/json" hidden></div></section></div><section id="review9" class="panel hidden"><button id="reviewBack9" class="btn btn-light">‹ Home / الرئيسية</button><div id="reviewContent9"></div></section>
+<div id="modelScreen" class="hidden">
+    <section class="panel" style="margin-bottom:16px">
+      <div class="section-title" style="margin-bottom:0">
+        <div>
+          <h2 id="modelPageTitle">Model 01 / النموذج 01</h2>
+          <p>Use the skill buttons below to move between sections of this model.</p>
+        </div>
+        <button id="backHome" class="btn btn-light" style="min-width:180px">⬅ Back to Home / رجوع</button>
+      </div>
+    </section>
+
+<section id="skillsScreen" class="panel skillDash91">
+<a id="pdfCurrent" class="eqPaper" dir="rtl" download><svg aria-hidden="true" width="27" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l7 7v18H4V2zM16 2v8h7M13 12v10m-4-4 4 4 4-4"/></svg><span id="pdfText"></span></a><div class="dashTitle91"><div><h2 id="skillHeading">Choose your skill</h2><small dir="rtl">اختر المهارة</small></div><span id="dashCount91"></span></div>
+<div id="modelSummary"></div><div class="skill-nav" id="skillNav"></div>
+<div class="dashActions91"><button id="full91" class="btn btn-primary">Start full practice<small>تدريب كامل بالتتابع</small></button><button id="resume91" class="btn btn-light">Continue<small>استكمال التدريب</small></button></div>
+</section>
+<section id="intro91" class="panel hidden"><button id="introBack91" class="btn btn-light">‹ Skills / المهارات</button><div id="introContent91"></div><button id="introStart91" class="btn btn-primary" style="width:100%">Start / ابدأ الحل</button></section>
+    <div id="examScreen" class="hidden">
+    <nav class="exam-nav"><button id="backSkills" class="btn btn-light">‹ Skills / المهارات</button><div id="miniSkills"></div></nav>
+    <div class="sticky-wrap">
+      <section class="stickybar">
+        <div class="sticky-row">
+          <div class="titlebox">
+            <div class="eyebrow" id="eyebrow">Model 01 · Listening 1</div>
+            <div class="big" id="title">Listening 1 / 5 marks</div>
+          </div>
+          <div class="counts">
+            <div class="mini-pill" id="checkedBox"><strong>Checked</strong>0 / 7</div>
+            <div class="mini-pill" id="scoreBox"><strong>Estimated total</strong>0 / 40</div>
+          </div>
+          <div class="timerbox">
+            <div class="label">Section timer / مؤقت المهارة</div>
+            <div class="time" id="timer">10:00</div>
+          </div>
+          <div class="timerbox">
+            <div class="label">Model total left / الوقت المتبقي للنموذج</div>
+            <div class="time" id="modelTimer">120:00</div>
+          </div>
+          <div class="actions-right"><button class="pause-btn" id="pause">Pause</button></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="paper-grid">
+      <article class="paper-card">
+        <div class="paper-head">
+          <div>
+            <h3 id="paperTitle">Question paper</h3>
+            <p id="paperHint">Original exam page with embedded audio when available.</p>
+          </div>
+          <div class="mini-pill" id="skillBadge"><strong>Section</strong>Listening 1</div>
+        </div>
+        <div id="sound"><select aria-label="Recording" id="track"><option>Listening 1</option><option>Listening 2</option><option>Full</option></select><audio controls id="player" preload="metadata"></audio></div><div id="paper"></div>
+      </article>
+
+      <article class="action-card">
+        <div class="action-grid">
+          <button id="check" class="btn btn-green">✅ Check answers / تحقق</button>
+          <button id="showkey" class="btn btn-primary">🔑 Show answer key / إظهار النموذج</button>
+          <button id="retry" class="btn btn-red">↺ Retry / إعادة</button>
+          <button id="next" class="btn btn-light">➡ Next / التالي</button>
+        </div>
+      </article>
+
+      <article id="feedbackCard" class="feedback-card empty">
+        <div id="feedback"></div>
+      </article>
+    </section>
+    </div>
+  </div>
+
+  <div class="footer-note" dir="rtl">ENGLISH QUEST · يحفظ المتصفح إجابات هذه النسخة عند دعم التخزين المحلي.</div>
+</main>
+
+<script>
+const data=[[{"img": "assets/A0.png", "key": ["B", "A", "C", "B", "A"], "first": 1, "pos": [[0, "A", 125.0, 224.0], [0, "B", 308.0, 224.0], [0, "C", 480.0, 224.0], [1, "A", 125.0, 343.0], [1, "B", 308.0, 343.0], [1, "C", 480.0, 343.0], [2, "A", 125.0, 462.0], [2, "B", 308.0, 462.0], [2, "C", 480.0, 462.0], [3, "A", 125.0, 581.0], [3, "B", 308.0, 581.0], [3, "C", 480.0, 581.0], [4, "A", 125.0, 700.0], [4, "B", 308.0, 700.0], [4, "C", 480.0, 700.0]], "sample": ""}, {"img": "assets/A1.png", "key": ["F", "T", "F", "T", "F"], "first": 6, "pos": [[0, "T", 480.0, 236.0], [0, "F", 541.0, 236.0], [1, "T", 480.0, 343.0], [1, "F", 541.0, 343.0], [2, "T", 480.0, 450.0], [2, "F", 541.0, 450.0], [3, "T", 480.0, 557.0], [3, "F", 541.0, 557.0], [4, "T", 480.0, 664.0], [4, "F", 541.0, 664.0]], "sample": ""}, {"img": "assets/A2.png", "key": ["B", "A", "C", "A", "C", "B", "A", "C", "B", "A"], "first": 1, "pos": [[0, "A", 94.0, 328.0], [0, "B", 251.0, 328.0], [0, "C", 408.0, 328.0], [1, "A", 94.0, 371.0], [1, "B", 251.0, 371.0], [1, "C", 408.0, 371.0], [2, "A", 94.0, 414.0], [2, "B", 251.0, 414.0], [2, "C", 408.0, 414.0], [3, "A", 94.0, 457.0], [3, "B", 251.0, 457.0], [3, "C", 408.0, 457.0], [4, "A", 94.0, 500.0], [4, "B", 251.0, 500.0], [4, "C", 408.0, 500.0], [5, "A", 94.0, 543.0], [5, "B", 251.0, 543.0], [5, "C", 408.0, 543.0], [6, "A", 94.0, 586.0], [6, "B", 251.0, 586.0], [6, "C", 408.0, 586.0], [7, "A", 94.0, 629.0], [7, "B", 251.0, 629.0], [7, "C", 408.0, 629.0], [8, "A", 94.0, 672.0], [8, "B", 251.0, 672.0], [8, "C", 408.0, 672.0], [9, "A", 94.0, 715.0], [9, "B", 251.0, 715.0], [9, "C", 408.0, 715.0]], "sample": ""}, {"img": "assets/A3.png", "key": ["B", "E", "F", "A", "C"], "first": 1, "pos": [], "sample": ""}, {"img": "assets/A4.png", "key": ["Last Thursday.", "For a class project.", "Khalid.", "On a bench.", "The picture of the bird."], "first": 6, "pos": [], "sample": ""}, {"img": "assets/A5.png", "key": [], "first": 1, "pos": [], "sample": "The bottlenose dolphin is a mammal that lives in warm and temperate seas. It has grey skin and flippers. It eats fish and squid and can grow up to four metres long. It breathes air at the surface."}, {"img": "assets/A6.png", "key": [], "first": 1, "pos": [], "sample": "Dear students, I am writing to tell you about our school trip to the science museum next Thursday. The bus leaves school at eight o’clock in the morning, so please arrive by seven forty-five. At the museum, we are going to learn about light and sound. We will also watch an exciting science show and explore the exhibition with our guide. Please bring a bottle of water, a notebook and some lunch. You do not need to bring any money. We will return to school at two o’clock. I look forward to seeing you all. Yours, Ahmed"}], [{"img": "assets/B0.png", "key": ["C", "A", "B", "C", "A"], "first": 1, "pos": [[0, "A", 125.0, 224.0], [0, "B", 308.0, 224.0], [0, "C", 480.0, 224.0], [1, "A", 125.0, 343.0], [1, "B", 308.0, 343.0], [1, "C", 480.0, 343.0], [2, "A", 125.0, 462.0], [2, "B", 308.0, 462.0], [2, "C", 480.0, 462.0], [3, "A", 125.0, 581.0], [3, "B", 308.0, 581.0], [3, "C", 480.0, 581.0], [4, "A", 125.0, 700.0], [4, "B", 308.0, 700.0], [4, "C", 480.0, 700.0]], "sample": ""}, {"img": "assets/B1.png", "key": ["T", "F", "T", "F", "T"], "first": 6, "pos": [[0, "T", 480.0, 236.0], [0, "F", 541.0, 236.0], [1, "T", 480.0, 343.0], [1, "F", 541.0, 343.0], [2, "T", 480.0, 450.0], [2, "F", 541.0, 450.0], [3, "T", 480.0, 557.0], [3, "F", 541.0, 557.0], [4, "T", 480.0, 664.0], [4, "F", 541.0, 664.0]], "sample": ""}, {"img": "assets/B2.png", "key": ["A", "B", "C", "A", "C", "B", "A", "B", "C", "A"], "first": 1, "pos": [[0, "A", 94.0, 328.0], [0, "B", 251.0, 328.0], [0, "C", 408.0, 328.0], [1, "A", 94.0, 371.0], [1, "B", 251.0, 371.0], [1, "C", 408.0, 371.0], [2, "A", 94.0, 414.0], [2, "B", 251.0, 414.0], [2, "C", 408.0, 414.0], [3, "A", 94.0, 457.0], [3, "B", 251.0, 457.0], [3, "C", 408.0, 457.0], [4, "A", 94.0, 500.0], [4, "B", 251.0, 500.0], [4, "C", 408.0, 500.0], [5, "A", 94.0, 543.0], [5, "B", 251.0, 543.0], [5, "C", 408.0, 543.0], [6, "A", 94.0, 586.0], [6, "B", 251.0, 586.0], [6, "C", 408.0, 586.0], [7, "A", 94.0, 629.0], [7, "B", 251.0, 629.0], [7, "C", 408.0, 629.0], [8, "A", 94.0, 672.0], [8, "B", 251.0, 672.0], [8, "C", 408.0, 672.0], [9, "A", 94.0, 715.0], [9, "B", 251.0, 715.0], [9, "C", 408.0, 715.0]], "sample": ""}, {"img": "assets/B3.png", "key": ["C", "E", "A", "F", "B"], "first": 1, "pos": [], "sample": ""}, {"img": "assets/B4.png", "key": ["Last Monday.", "For the school magazine.", "Fatma.", "Under a seat.", "Fatma’s work."], "first": 6, "pos": [], "sample": ""}, {"img": "assets/B5.png", "key": [], "first": 1, "pos": [], "sample": "The Arabian oryx is a mammal that lives in deserts. It has a white coat, long horns and strong legs. It eats grasses and plants. It can survive with little water."}, {"img": "assets/B6.png", "key": [], "first": 1, "pos": [], "sample": "Dear students, We are visiting a theatre in Muscat next Tuesday. Please arrive at school at seven forty-five because the bus leaves at eight. At the theatre, we will watch a comedy show and meet a costume designer. You will learn how costumes are made and how performers prepare for a show. Bring your notebook, lunch and a bottle of water. Please do not take photos during the performance. We will return to school at one thirty in the afternoon. I hope you enjoy the visit. Yours, Ahmed"}], [{"img": "assets/C0.png", "key": ["B", "C", "A", "B", "C"], "first": 1, "pos": [[0, "A", 125.0, 224.0], [0, "B", 308.0, 224.0], [0, "C", 480.0, 224.0], [1, "A", 125.0, 343.0], [1, "B", 308.0, 343.0], [1, "C", 480.0, 343.0], [2, "A", 125.0, 462.0], [2, "B", 308.0, 462.0], [2, "C", 480.0, 462.0], [3, "A", 125.0, 581.0], [3, "B", 308.0, 581.0], [3, "C", 480.0, 581.0], [4, "A", 125.0, 700.0], [4, "B", 308.0, 700.0], [4, "C", 480.0, 700.0]], "sample": ""}, {"img": "assets/C1.png", "key": ["F", "T", "T", "F", "F"], "first": 6, "pos": [[0, "T", 480.0, 236.0], [0, "F", 541.0, 236.0], [1, "T", 480.0, 343.0], [1, "F", 541.0, 343.0], [2, "T", 480.0, 450.0], [2, "F", 541.0, 450.0], [3, "T", 480.0, 557.0], [3, "F", 541.0, 557.0], [4, "T", 480.0, 664.0], [4, "F", 541.0, 664.0]], "sample": ""}, {"img": "assets/C2.png", "key": ["C", "A", "B", "C", "A", "C", "B", "B", "A", "C"], "first": 1, "pos": [[0, "A", 94.0, 328.0], [0, "B", 251.0, 328.0], [0, "C", 408.0, 328.0], [1, "A", 94.0, 371.0], [1, "B", 251.0, 371.0], [1, "C", 408.0, 371.0], [2, "A", 94.0, 414.0], [2, "B", 251.0, 414.0], [2, "C", 408.0, 414.0], [3, "A", 94.0, 457.0], [3, "B", 251.0, 457.0], [3, "C", 408.0, 457.0], [4, "A", 94.0, 500.0], [4, "B", 251.0, 500.0], [4, "C", 408.0, 500.0], [5, "A", 94.0, 543.0], [5, "B", 251.0, 543.0], [5, "C", 408.0, 543.0], [6, "A", 94.0, 586.0], [6, "B", 251.0, 586.0], [6, "C", 408.0, 586.0], [7, "A", 94.0, 629.0], [7, "B", 251.0, 629.0], [7, "C", 408.0, 629.0], [8, "A", 94.0, 672.0], [8, "B", 251.0, 672.0], [8, "C", 408.0, 672.0], [9, "A", 94.0, 715.0], [9, "B", 251.0, 715.0], [9, "C", 408.0, 715.0]], "sample": ""}, {"img": "assets/C3.png", "key": ["D", "F", "B", "E", "C"], "first": 1, "pos": [], "sample": ""}, {"img": "assets/C4.png", "key": ["On Saturday.", "For a science poster.", "Hanan.", "The animal care centre.", "Helping injured turtles."], "first": 6, "pos": [], "sample": ""}, {"img": "assets/C5.png", "key": [], "first": 1, "pos": [], "sample": "The green turtle is a reptile that lives in warm seas. It has a hard shell and flippers. Adult green turtles eat seagrass and algae. They lay eggs on beaches and breathe air."}, {"img": "assets/C6.png", "key": [], "first": 1, "pos": [], "sample": "Dear students, We are going to visit a wildlife park on Wednesday. The bus leaves school at nine o’clock, so please arrive at eight forty-five. We will meet a guide who will show us different animals and explain how they live. We will also learn how the park helps injured animals. Please bring your notebook, a camera if you have one, some lunch and a bottle of water. Remember that you must not touch or feed the animals. We will return to school at two o’clock. Yours, Ahmed"}], [{"img": "assets/D0.png", "key": ["A", "B", "C", "A", "B"], "first": 1, "pos": [[0, "A", 125.0, 224.0], [0, "B", 308.0, 224.0], [0, "C", 480.0, 224.0], [1, "A", 125.0, 343.0], [1, "B", 308.0, 343.0], [1, "C", 480.0, 343.0], [2, "A", 125.0, 462.0], [2, "B", 308.0, 462.0], [2, "C", 480.0, 462.0], [3, "A", 125.0, 581.0], [3, "B", 308.0, 581.0], [3, "C", 480.0, 581.0], [4, "A", 125.0, 700.0], [4, "B", 308.0, 700.0], [4, "C", 480.0, 700.0]], "sample": ""}, {"img": "assets/D1.png", "key": ["T", "F", "F", "T", "T"], "first": 6, "pos": [[0, "T", 480.0, 236.0], [0, "F", 541.0, 236.0], [1, "T", 480.0, 343.0], [1, "F", 541.0, 343.0], [2, "T", 480.0, 450.0], [2, "F", 541.0, 450.0], [3, "T", 480.0, 557.0], [3, "F", 541.0, 557.0], [4, "T", 480.0, 664.0], [4, "F", 541.0, 664.0]], "sample": ""}, {"img": "assets/D2.png", "key": ["A", "C", "B", "B", "C", "A", "B", "A", "C", "C"], "first": 1, "pos": [[0, "A", 94.0, 328.0], [0, "B", 251.0, 328.0], [0, "C", 408.0, 328.0], [1, "A", 94.0, 371.0], [1, "B", 251.0, 371.0], [1, "C", 408.0, 371.0], [2, "A", 94.0, 414.0], [2, "B", 251.0, 414.0], [2, "C", 408.0, 414.0], [3, "A", 94.0, 457.0], [3, "B", 251.0, 457.0], [3, "C", 408.0, 457.0], [4, "A", 94.0, 500.0], [4, "B", 251.0, 500.0], [4, "C", 408.0, 500.0], [5, "A", 94.0, 543.0], [5, "B", 251.0, 543.0], [5, "C", 408.0, 543.0], [6, "A", 94.0, 586.0], [6, "B", 251.0, 586.0], [6, "C", 408.0, 586.0], [7, "A", 94.0, 629.0], [7, "B", 251.0, 629.0], [7, "C", 408.0, 629.0], [8, "A", 94.0, 672.0], [8, "B", 251.0, 672.0], [8, "C", 408.0, 672.0], [9, "A", 94.0, 715.0], [9, "B", 251.0, 715.0], [9, "C", 408.0, 715.0]], "sample": ""}, {"img": "assets/D3.png", "key": ["B", "D", "F", "A", "E"], "first": 1, "pos": [], "sample": ""}, {"img": "assets/D4.png", "key": ["Last Friday.", "His grandmother.", "To share the information with his class.", "Beside a chair in the entrance hall.", "The museum visit."], "first": 6, "pos": [], "sample": ""}, {"img": "assets/D5.png", "key": [], "first": 1, "pos": [], "sample": "The African elephant is a mammal that lives in forests and grasslands. It has grey skin, a long trunk and large ears. It eats grasses and leaves. African elephants often live in groups."}, {"img": "assets/D6.png", "key": [], "first": 1, "pos": [], "sample": "Dear students, Our school camping trip will take place next Friday at a camping site outside the city. The bus leaves at seven in the morning. Please arrive fifteen minutes early. We will explore the area with a guide, learn about local animals and work in groups to prepare our tents. Bring a bottle of water, comfortable shoes, a raincoat and clothes for the night. The teachers will provide meals, so you do not need to bring lunch. We will return on Saturday afternoon. Yours, Ahmed"}], [{"img": "assets/E0.png", "key": ["B", "A", "C", "B", "A"], "first": 1, "pos": [[0, "A", 125.0, 224.0], [0, "B", 308.0, 224.0], [0, "C", 480.0, 224.0], [1, "A", 125.0, 343.0], [1, "B", 308.0, 343.0], [1, "C", 480.0, 343.0], [2, "A", 125.0, 462.0], [2, "B", 308.0, 462.0], [2, "C", 480.0, 462.0], [3, "A", 125.0, 581.0], [3, "B", 308.0, 581.0], [3, "C", 480.0, 581.0], [4, "A", 125.0, 700.0], [4, "B", 308.0, 700.0], [4, "C", 480.0, 700.0]], "sample": ""}, {"img": "assets/E1.png", "key": ["T", "F", "T", "F", "F"], "first": 6, "pos": [[0, "T", 480.0, 236.0], [0, "F", 541.0, 236.0], [1, "T", 480.0, 343.0], [1, "F", 541.0, 343.0], [2, "T", 480.0, 450.0], [2, "F", 541.0, 450.0], [3, "T", 480.0, 557.0], [3, "F", 541.0, 557.0], [4, "T", 480.0, 664.0], [4, "F", 541.0, 664.0]], "sample": ""}, {"img": "assets/E2.png", "key": ["B", "A", "C", "A", "B", "C", "A", "B", "C", "A"], "first": 1, "pos": [[0, "A", 94.0, 328.0], [0, "B", 251.0, 328.0], [0, "C", 408.0, 328.0], [1, "A", 94.0, 371.0], [1, "B", 251.0, 371.0], [1, "C", 408.0, 371.0], [2, "A", 94.0, 414.0], [2, "B", 251.0, 414.0], [2, "C", 408.0, 414.0], [3, "A", 94.0, 457.0], [3, "B", 251.0, 457.0], [3, "C", 408.0, 457.0], [4, "A", 94.0, 500.0], [4, "B", 251.0, 500.0], [4, "C", 408.0, 500.0], [5, "A", 94.0, 543.0], [5, "B", 251.0, 543.0], [5, "C", 408.0, 543.0], [6, "A", 94.0, 586.0], [6, "B", 251.0, 586.0], [6, "C", 408.0, 586.0], [7, "A", 94.0, 629.0], [7, "B", 251.0, 629.0], [7, "C", 408.0, 629.0], [8, "A", 94.0, 672.0], [8, "B", 251.0, 672.0], [8, "C", 408.0, 672.0], [9, "A", 94.0, 715.0], [9, "B", 251.0, 715.0], [9, "C", 408.0, 715.0]], "sample": ""}, {"img": "assets/E3.png", "key": ["E", "A", "F", "C", "D"], "first": 1, "pos": [], "sample": ""}, {"img": "assets/E4.png", "key": ["On Tuesday.", "For a class presentation.", "Ahmed.", "Reem.", "Her turtle photographs."], "first": 6, "pos": [], "sample": ""}, {"img": "assets/E5.png", "key": [], "first": 1, "pos": [], "sample": "The cheetah is a mammal that lives in grasslands. It has a yellowish coat with black spots, long legs and a long tail. It eats other animals and can run very fast."}, {"img": "assets/E6.png", "key": [], "first": 1, "pos": [], "sample": "Dear students, We are going to visit an aquarium on Sunday. Please arrive at school by eight o’clock because the bus leaves at eight fifteen. At the aquarium, we will meet a guide and learn about fish, turtles and other sea animals. We will watch the workers feed the fish and visit the exhibition. Bring a notebook, a bottle of water and some lunch. You may bring a camera, but please follow the guide’s instructions. We will return to school at two o’clock. Yours, Ahmed"}]];
+const names=['Listening 1','Listening 2','Grammar & Vocabulary','Reading 1','Reading 2','Writing 1 – Fact File','Writing 2 – Email'];
+const mins=[10,10,20,15,20,20,25], marks=[5,5,10,5,5,5,5];
+const icons=['🎧','🎧','🧩','📘','🔎','✍️','✉️'];
+const modelLetters=['A','B','C','D','E'];
+const storeKey='eq7-v20-assessment';
+const $=id=>document.getElementById(id);
+let state={};
+try{state=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){state={}}
+let m=0,s=0,paused=false,currentView='home';
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){if(!document.getElementById('saveWarning932')){const p=document.createElement('p');p.id='saveWarning932';p.setAttribute('role','alert');p.dir='rtl';p.style.cssText='color:#873c15;background:#fff4df;padding:10px;text-align:center';p.textContent='الحفظ المحلي غير متاح في هذا المتصفح. احفظ نسخة احتياطية قبل الإغلاق.';document.querySelector('main').prepend(p)}}}
+function current(){return state[m+'-'+s] ??= {a:{},remaining:mins[s]*60,checked:false,showKey:false,score:null}}
+function ensure(model,section){return state[model+'-'+section] ??= {a:{},remaining:mins[section]*60,checked:false,showKey:false,score:null}}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function norm(v){return String(v||'').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,' ')}
+function fmt(sec){sec=Math.max(0,sec|0);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function modelStats(model){let checked=0,obj=0,totalRemaining=0,showKeys=0;for(let i=0;i<names.length;i++){const st=ensure(model,i);totalRemaining+=st.remaining;if(st.checked){checked++;if(st.score!=null)obj+=st.score}if(st.showKey)showKeys++}return {checked,obj,totalRemaining,showKeys}}
+function overallStats(){let checked=0;for(let model=0;model<modelLetters.length;model++)for(let i=0;i<names.length;i++)if(ensure(model,i).checked)checked++;return checked}
+let history9=[];let last9=null;try{history9=JSON.parse(localStorage.getItem('eq7-v20-history')||'[]');last9=JSON.parse(localStorage.getItem('eq7-v20-last')||'null')}catch(e){}if(!Array.isArray(history9))history9=[];
+function save9(){try{localStorage.setItem('eq7-v20-history',JSON.stringify(history9));localStorage.setItem('eq7-v20-last',JSON.stringify(last9))}catch(e){}}
+function snapshot9(r){history9.push({m,s,score:r.score,at:Date.now(),items:r.items?r.items.map(x=>({q:x.q,index:x.index,credit:x.credit,user:x.user,correct:x.correct})):[],parts:r.parts||null});if(history9.length>500)history9.shift();save9()}
+function latest9(mm,ss){return history9.filter(x=>x.m===mm&&x.s===ss).at(-1)}
+function review9(kind){stopAudio();paused=true;setView('home');currentView='review';$('homeScreen').classList.add('hidden');$('review9').classList.remove('hidden');let h='';if(kind==='map'){h='<h2>خريطة التقدم / Progress</h2><p dir="rtl">النسب لآخر محاولة مصححة، وليست إثباتًا نهائيًا للإتقان. الكتابة بانتظار المعلم.</p><table class="v9table"><tr><th>Section</th>'+modelLetters.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+names.map((n,i)=>'<tr><th>'+['L1','L2','G&V','R1','R2','W1','W2'][i]+'</th>'+modelLetters.map((_,j)=>{let x=latest9(j,i);return `<td><button data-review="${j}-${i}">${x&&i>4?'✓':x?Math.round(x.score/marks[i]*100)+'%':'—'}</button></td>`}).join('')+'</tr>').join('')+'</table>';}else{h='<h2>Error Clinic · عيادة الأخطاء</h2><p dir="rtl">راجع الأخطاء من آخر محاولة مسجلة لكل مهارة.</p>';let count=0;for(let j=0;j<5;j++)for(let i=0;i<7;i++){let x=latest9(j,i);if(i>4||!x||x.score>=marks[i])continue;count++;h+=`<div class="v9reviewrow"><b>Model ${modelLetters[j]} · ${names[i]}</b><p>${x.score}/${marks[i]} · ${x.items.filter(q=>q.credit<1).map(q=>'Q'+q.q).join(', ')||'Writing review'}</p>${x.items.filter(q=>q.credit<1).map(q=>`<details><summary>Q${q.q} · ${esc(q.user||'—')}</summary><p>${esc(q.correct)}</p><p dir="rtl">${esc(explanations[j][i][q.index])}</p></details>`).join('')}<button class="btn btn-light" data-review="${j}-${i}">فتح المهارة / Review</button></div>`}if(!count)h+='<p dir="rtl">لا توجد أخطاء مسجلة بعد. ابدأ التدريب أولًا.</p>'}h+='<h3>Attempts · سجل المحاولات</h3>'+history9.slice().reverse().map(x=>'<p>'+modelLetters[x.m]+' · '+names[x.s]+' · '+(x.s>4?'Teacher review':x.score+'/'+marks[x.s])+' · '+new Date(x.at).toLocaleString()+'</p>').join('');$('reviewContent9').innerHTML=h;document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{let [j,i]=b.dataset.review.split('-').map(Number);m=j;openSkill(i)});window.scrollTo(0,0)}
+function stopAudio(){document.querySelectorAll('audio').forEach(a=>a.pause())}
+function setView(view){$('review9').classList.add('hidden');currentView=view;document.body.classList.toggle('in-model',view!=='home');document.body.classList.toggle('in-exam',view==='exam');$('homeScreen').classList.toggle('hidden',view!=='home');$('modelScreen').classList.toggle('hidden',view==='home');$('skillsScreen').classList.toggle('hidden',view!=='model');$('intro91').classList.toggle('hidden',view!=='intro');document.body.classList.toggle('in-intro',view==='intro');$('examScreen').classList.toggle('hidden',view!=='exam');window.scrollTo(0,0)}
+function openModel(idx){stopAudio();player.removeAttribute("data-key");m=idx;paused=true;setView('model');updateModelPageTitle();renderSkillNav();renderSummary()}
+function openSkill(idx){s=idx;last9={m,s};save9();const c=current();paused=!!c.checked;setView('exam');renderAll(true)}
+function miniNav(){$('miniSkills').innerHTML=names.map((n,i)=>`<button class="mini-skill ${i===s?'active':''} ${ensure(m,i).checked?'done':''}" data-mini="${i}" title="${n}" aria-label="${n}">${icon91(groupIndex91(i))}<br>${i+1}</button>`).join('');$('miniSkills').querySelectorAll('button').forEach(b=>b.onclick=()=>openSkill(+b.dataset.mini))}
+$('pdfOpen').onclick=()=>$('pdfMenu').showModal();
+function updateModelPageTitle(){const file='EQ7_Model_'+modelLetters[m]+'_Student.pdf';$('pdfCurrent').href='./pdf/'+file;$('pdfCurrent').download=file;$('pdfText').textContent='تنزيل امتحان النموذج '+modelLetters[m]+' · PDF';$('modelPageTitle').textContent=`Model ${modelLetters[m]} / النموذج ${modelLetters[m]}`;}
+function renderModels(){ $('models').innerHTML=modelLetters.map((letter,idx)=>{const st=modelStats(idx);return `<button class="model-card" data-model="${idx}"><div class="top"><div class="model-letter">${letter}</div><div class="name">Model ${letter}</div></div><div class="model-meta">${st.checked}/7 · ${st.obj}/30</div></button>`}).join('')+'<button class="model-card" id="progressTile9"><div class="top"><div class="model-letter">↗</div><div class="name">My progress</div></div><div class="model-meta">مستواي</div></button>';document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>openModel(+b.dataset.model));$('progressTile9').onclick=()=>review9('map');$('overallStatus').textContent=overallStats()+' / 35';$('homeProgress').value=overallStats();}
+const thumb91=data.map(row=>row.map(q=>q.img));
+const group91=[['Listening','الاستماع','#eaf2fa','#285c92',[0,1]],['Grammar & Vocabulary','القواعد والمفردات','#f0edf7','#6a548e',[2]],['Reading','القراءة','#e8f3ee','#30725b',[3,4]],['Writing','الكتابة','#f8f1e3','#8b652d',[5,6]]];
+const label91=['Pictures','True / False','Multiple choice','Matching','Short answers','Fact File','Email'];
+const paths91=['<path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14v4h4v-7H3m18 3v4h-4v-7h4"/>','<path d="M4 4h7v3a2 2 0 1 0 4 0V4h5v7h-3a2 2 0 1 0 0 4h3v5h-7v-3a2 2 0 1 0-4 0v3H4v-7h3a2 2 0 1 0 0-4H4z"/>','<path d="M12 6v15M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2z"/>','<path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/>'];
+function icon91(i){return `<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths91[i]}</svg>`}
+function groupIndex91(i){return i<2?0:i===2?1:i<5?2:3}
+function renderSkillNav(){ $('skillHeading').textContent='Choose your skill';$('skillNav').innerHTML=group91.map(([en,ar,bg,fg,ids],j)=>`<section class="v9group" style="background:${bg}"><div class="ghead91" style="color:${fg}">${icon91(j)}<span>${en}</span></div><div class="gar91" lang="ar">${ar}</div><img class="preview91" alt="Original question preview" src="${thumb91[m][ids[0]]}">${ids.map(i=>{let st=ensure(m,i),r=latest9(m,i),score=i>4?null:r?r.score:st.checked?st.score:null;return `<button data-skill="${i}" class="${score!==null?(score>=marks[i]*.8?'done':'review91'):''}"><span>${label91[i]}<small>${mins[i]} min · ${marks[i]} marks</small></span><small>${score!==null?`${score}/${marks[i]} ${score>=marks[i]*.8?'✓':'↻'}`:'›'}</small></button>`}).join('')}</section>`).join('');$('skillNav').querySelectorAll('button').forEach(b=>b.onclick=()=>openSkill(+b.dataset.skill));}
+function renderSummary(){let st=modelStats(m);$('dashCount91').textContent=st.checked+'/7';$('modelSummary').innerHTML=`<div class="dashProgress91"><span>${st.obj}/30 objective</span><progress max="7" value="${st.checked}"></progress><span>120 min</span></div>`}
+$('full91').onclick=()=>{let i=names.findIndex((_,i)=>!ensure(m,i).checked);openSkill(i<0?0:i);choose(2)};
+$('resume91').onclick=()=>{let i=last9&&last9.m===m?last9.s:names.findIndex((_,i)=>!ensure(m,i).checked);openSkill(Number.isInteger(i)&&i>=0&&i<7?i:0)};
+function modelTotalRemaining(){let t=0;for(let i=0;i<names.length;i++)t+=ensure(m,i).remaining;return t}
+function updateTop(){const c=current();$('eyebrow').textContent=`Model ${modelLetters[m]} · ${names[s]}`;$('title').textContent=`${names[s]} / ${marks[s]} marks`;$('paperTitle').textContent=`Model ${modelLetters[m]} · ${names[s]}`;$('paperHint').textContent=s<2?'Listening · الاستماع':'Original exam page is shown below.';$('skillBadge').innerHTML=`<strong>Section</strong>${icons[s]} ${names[s]}`;$('timer').textContent=fmt(c.remaining)+(c.remaining===0?' · Time up':'');$('modelTimer').textContent=fmt(modelTotalRemaining());const st=modelStats(m);$('checkedBox').innerHTML=`<strong>Checked</strong>${st.checked} / 7`;$('scoreBox').innerHTML=`<strong>Objective</strong>${st.obj} / 30`;$('pause').textContent=paused?'Resume / استئناف':'Pause / إيقاف'}
+function countPaper(){const c=current();if($('paperCount'))$('paperCount').textContent=s>4?((c.a[0]||'').trim().split(/\s+/).filter(Boolean).length+' words / كلمة'):(Object.values(c.a).filter(x=>String(x).trim()).length+' / '+data[m][s].key.length+' answered');}
+function qnum(i){return data[m][s].first+i}
+function renderAll(scrollTop=false){ensure(m,s);renderModels();updateModelPageTitle();renderSkillNav();renderSummary();updateTop();renderPaper();renderAnswers();renderFeedback();miniNav();if(scrollTop)window.scrollTo({top:0,behavior:'smooth'})}
+$('check').onclick=()=>{if(!Object.values(current().a).some(x=>String(x).trim())){alert('أجب عن سؤال واحد على الأقل قبل التصحيح.');return;}const wasChecked93=current().checked;current().checked=true;current().showKey=false;paused=true;const result=computeScore();if(!wasChecked93)snapshot9(result);save();updateTop();miniNav();renderFeedback();$('feedbackCard').scrollIntoView({behavior:'smooth',block:'start'})};
+$('showkey').onclick=()=>{if(!current().checked){alert('أجب عن الأسئلة ثم اضغط تحقق أولاً.');return;}current().showKey=true;renderFeedback(true)};
+$('retry').onclick=()=>{if(confirm('Reset this section? / إعادة ضبط هذه المهارة؟')){delete state[m+'-'+s];save();paused=false;renderAll()}};
+$('next').onclick=()=>{if(s<6){openSkill(s+1)}else{openModel(m)}};
+$('pause').onclick=()=>{paused=!paused;updateTop()};
+$('backSkills').onclick=()=>openModel(m);
+$('backHome').onclick=()=>{document.querySelectorAll('audio').forEach(a=>a.pause());paused=true;setView('home');renderModels();};
+setInterval(()=>{const c=current();if(currentView==='exam'&&!paused&&!c.checked&&c.remaining>0){c.remaining--;save();updateTop()}},1000);
+$('continue9').onclick=()=>{if(last9&&Number.isInteger(last9.m)&&last9.m>=0&&last9.m<5&&Number.isInteger(last9.s)&&last9.s>=0&&last9.s<7){m=last9.m;openSkill(last9.s)}else openModel(0)};$('clinic9').onclick=()=>review9('clinic');$('map9').onclick=()=>review9('map');$('reviewBack9').onclick=()=>{setView('home');renderModels()};$('backup9').onclick=()=>{const blob=new Blob([JSON.stringify({version:7205,state,history:history9,last:last9})],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='EQ7-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('restore9').onclick=()=>$('restoreFile9').click();$('restoreFile9').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(d.version!==7205||!d.state||typeof d.state!=='object'||!Array.isArray(d.history))throw Error();if(!confirm('استبدال تقدم هذه النسخة بالنسخة الاحتياطية؟'))return;let clean={};for(let j=0;j<5;j++)for(let i=0;i<7;i++){let k=j+'-'+i,x=d.state[k];if(!x)continue;if(!x.a||typeof x.a!=='object'||!Number.isFinite(x.remaining)||x.remaining<0||x.remaining>mins[i]*60)throw Error();let a={};for(let [key,val] of Object.entries(x.a)){if(!/^\d+$/.test(key)||typeof val!=='string')throw Error();a[key]=val}clean[k]={a,flags:Array.isArray(x.flags)?x.flags.filter(v=>Number.isInteger(v)&&v>=0&&v<(i<5?data[j][i].key.length:1)):[],remaining:x.remaining,checked:!!x.checked,showKey:false,score:Number.isFinite(x.score)?Math.max(0,Math.min(marks[i],x.score)):null}}state=clean;history9=d.history.filter(x=>Number.isInteger(x.m)&&x.m>=0&&x.m<5&&Number.isInteger(x.s)&&x.s>=0&&x.s<7&&(x.s>=5&&x.score===null||Number.isFinite(x.score)&&x.score>=0&&x.score<=marks[x.s])&&Array.isArray(x.items)&&x.items.every(q=>Number.isInteger(q.index)&&q.index>=0&&q.index<(Array.isArray(data[x.m][x.s].key)?data[x.m][x.s].key.length:0)&&typeof q.user==='string'&&typeof q.correct==='string'&&[0,.5,1].includes(q.credit)&&Number.isInteger(q.q))).slice(-500);last9=d.last;save();save9();renderModels();alert('تمت الاستعادة')}catch(err){alert('ملف غير صالح للاستعادة')}finally{e.target.value=''}};
+const explanation={2:['The family has tickets for the aquarium. | اشترت الأسرة تذاكر حوض الأسماك.','The speaker will take an umbrella. | سيأخذ المتحدث مظلة.','His uncle needs a camera to record actors. | يحتاج إلى كاميرا.','The guide identifies a rabbit. | حدّد المرشد الأرنب.','They decided to take a bus. | قرروا السفر بالحافلة.'],3:['Aisha has never been there. | لم تزر عائشة المكان سابقًا.','The bus leaves at seven thirty. | تغادر الحافلة في السابعة والنصف.','Feeding animals is not allowed. | يمنع إطعام الحيوانات.','Salim wants to see camels. | يريد سالم رؤية الجمال.','They leave at two, not three. | يغادرون الساعة الثانية.'],4:['Use for with a duration. | نستخدم for مع مدة زمنية.','Horns grow on heads. | القرون على الرأس.','Use are with we. | نستخدم are مع we.','A timetable uses the present simple. | الجدول الزمني يستخدم المضارع البسيط.','Going to + base verb. | المصدر بعد going to.','A guidebook provides information. | دليل معلومات.','Will + base verb after if + present. | جواب الشرط will.','A bird has a beak. | للطائر منقار.','Might expresses possibility. | للتعبير عن الاحتمال.','Can + base verb. | المصدر بعد can.'],5:['Backstage work and costumes. | العمل خلف الكواليس والأزياء.','Film equipment and recording the show. | معدات التصوير وتسجيل العرض.','Science museum and experiments. | المتحف والتجارب.','Aquarium and fish. | حوض الأسماك والأسماك.','Journey letter and what to bring. | رسالة الرحلة وما يجب إحضاره.'],6:['The opening specifies last Thursday. | الخميس الماضي.','He wanted photos for a class project. | لمشروع صفي.','Khalid suggested returning. | خالد اقترح العودة.','The camera was found on a bench. | على مقعد.','He chose the bird picture. | صورة الطائر.']};
+function normalize(v){return String(v||'').toLowerCase().replace(/[’]/g,"'").replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim()}
+const equivalents=[['last thursday','on last thursday','last thursday morning','on thursday last week'],['for a class project','a class project','class project','for his class project','because he wanted to take photographs for a class project','to use them in a class project','for his class project'],['khalid','his friend khalid','khalid did','his friend khalid suggested it'],['on a bench','a bench','bench','on the bench','the bench'],['the picture of the bird','picture of the bird','bird','the bird','a picture of a bird','a picture of the bird','the bird picture','a bird picture','the photo of the bird','the photograph of the bird','a photograph of the bird','a photo of the bird']];
+const partial=[['last week','thursday','on thursday'],['project','his project','for his project','for a project','schoolwork'],['his friend','a friend'],['near the bird area','bird area'],['an animal picture','an animal photo']];
+function readingCredit(i,v){v=normalize(v);return equivalents[i].includes(v)?1:partial[i].includes(v)?.5:0}
+const rubric={7:{name:'SAH 2026 · Rating Scale 5 · Informative writing',criteria:['Relevant information and details · المعلومات والتفاصيل','Structure and coherence · التنظيم والترابط','Grammar and vocabulary accuracy and range · الدقة والتنوع'],bands:['لا توجد إجابة قابلة للتقويم','معلومات قليلة جدًا؛ تنظيم غير مترابط وأخطاء جسيمة','محاولة غير كافية وتفاصيل ضعيفة وتنظيم محدود وأخطاء متكررة','معلومات ذات صلة بصورة محدودة؛ وضوح مقبول وتنوع محدود','معلومات مناسبة وتفاصيل جيدة وتنظيم واضح غالبًا ودقة جيدة','معلومات واضحة وتفاصيل ممتازة وتنظيم مترابط وتنوع ودقة عالية'],sample:'The bottlenose dolphin is a mammal that lives in warm and temperate seas. It has grey skin and flippers. It eats fish and squid and can grow up to four metres long. It breathes air at the surface.'},8:{name:'SAH 2026 · Rating Scale 4 · Email',criteria:['Message and purpose · وضوح الرسالة وتحقيق الغرض','Organization and coherence · التنظيم والترابط','Grammar and vocabulary accuracy and range · الدقة والتنوع'],bands:['لا توجد إجابة قابلة للتقويم','رسالة غير واضحة لا تحقق الغرض؛ كتابة مربكة وأخطاء جسيمة','رسالة غالبًا غير واضحة؛ تحقق محدود جدًا للغرض وأخطاء متكررة','رسالة واضحة جزئيًا؛ تحقق جزئي للغرض وتنوع محدود','رسالة واضحة بدرجة معقولة وتحقق جيد للغرض وتنظيم واضح غالبًا','رسالة واضحة جدًا تحقق الغرض وتنظيم مترابط وتنوع ودقة عالية'],sample:'Dear students,\nI am writing to tell you about our school trip to the science museum next Thursday. The bus leaves school at eight o’clock in the morning, so please arrive by seven forty-five. At the museum, we are going to learn about light and sound. We will also watch an exciting science show and explore the exhibition with our guide. Please bring a bottle of water, a notebook and some lunch. You do not need to bring any money. We will return to school at two o’clock. I look forward to seeing you all.\nYours, Ahmed'}};
+const variants=[equivalents.map(a=>a.join("|")),
+['monday|on monday|on last monday','school magazine|the school magazine|to write for the school magazine|to write an article for the school magazine','her name was fatma|the designer was fatma','under the seat|under a seat in the theatre|beneath a seat','fatmas work|the work of fatma|the designers work|about fatmas work|fatmas job'],
+['saturday|last saturday','a science poster|science poster|to make a science poster|for his science poster','their guide was hanan|her name was hanan','animal care centre|animal care center|the animal care center|to the animal care centre','helping injured turtles|how to help injured turtles|caring for injured turtles|about helping injured turtles'],
+['friday|on friday','grandmother|his grandma|for his grandmother|grandma','to share information with his class|to tell his classmates|to share it with his classmates|to tell his class|to share information with his classmates','next to a chair in the entrance hall|beside a chair|by a chair in the entrance hall|next to a chair','museum visit|the visit to the museum|visiting the museum|the museum'],
+['tuesday|last tuesday','class presentation|a class presentation|for their class presentation|to prepare a class presentation','ahmad|his name was ahmed','reem did|her friend reem','turtle photographs|photos of turtles|her turtle photos|her photos of turtles|photographs of turtles|turtle photos|her photographs of turtles']]
+const explanations=data.map(row=>row.map((d,i)=>d.key.map(()=>['طابق الصورة مع المعلومة الأخيرة المؤكدة.','قارن العبارة بتفاصيل الحوار.','راجع معنى الجملة والزمن والفاعل.','اربط بداية النص بتكملته من خلال الفكرة والضمائر.','قارن إجابتك بالدليل في النص. اعرض أي صياغة مكافئة غير معروفة على المعلم.'][i])))
+explanations[0]=[2,3,4,5,6].map(i=>explanation[i])
+const clues=[['aquarium|umbrella|camera|rabbit|bus','first visit|seven thirty|no feeding|camels|two'],
+['bowling alley|raincoat|microphone|camel|plane','visited before|leaves at eight|comedy show|only afterwards|one thirty'],
+['cinema|suitcase|radio|horse|train','Wednesday|nine|birds|must not touch|two'],
+['aquarium|raincoat|camera|rabbit|bus','packed yesterday|seven|teachers provide lunch|raincoat|Saturday afternoon'],
+['bowling alley|umbrella|microphone|camel|train','Sunday|first visit|eight fifteen|workers feed them|two']]
+function computeScore(){
+ const c=current(),d=data[m][s]
+ const items=d.key.map((correct,index)=>{
+ const user=c.a[index]||'',allowed=[correct,...(s===4?variants[m][index].split('|'):[])]
+ return {user,index,correct,credit:s===4&&m===0?readingCredit(index,user):+allowed.some(k=>norm(k)===norm(user)),q:d.first+index}
+ })
+ c.score=s<5?items.reduce((a,x)=>a+x.credit,0):null
+ return {score:c.score,items}
+}
+function renderFeedback(){
+ const c=current(),d=data[m][s],f=$('feedback')
+ $('feedbackCard').classList.toggle('empty',!c.checked)
+ if(!c.checked){f.innerHTML='';return}
+ const r=computeScore()
+ f.innerHTML=s<5?'<h3>Practice · نتيجة تدريبية '+r.score+' / '+marks[s]+'</h3>'+r.items.map(x=>'<p class="'+(x.credit?'ok':'no')+'">'+x.q+' · '+(x.credit===.5?'Partial · نصف درجة':x.credit?'✓ Correct · صحيح':'Review · راجع إجابتك')+' '+esc(x.user)+' '+(!x.credit||c.showKey?' → '+esc(x.correct)+(s<2?' · '+clues[m][s].split('|')[x.index]:'')+'<br>'+explanations[m][s][x.index]:'')+'</p>').join(''):
+ '<h3>Teacher review · بانتظار تقييم المعلم من ٥</h3><p dir="rtl">'+(s===5?'راجع تضمين المعلومات السبع في فقرة مترابطة، وتحقق من الأفعال والإملاء وعلامات الترقيم.':'راجع التحية والموعد والمكان والأنشطة وما ينبغي إحضاره والخاتمة. راجع شرط ٨٠ كلمة في الورقة.')+'</p><p>Check content, organisation, grammar and spelling. Your teacher assigns the mark.</p>'+(c.showKey?'<p>'+esc(d.sample)+'</p>':'')
+ if(s>=5){
+ const u=rubric[s+2]
+ f.innerHTML+='<details><summary>'+esc(u.name)+' · معايير تقييم المعلم</summary><ul>'+u.criteria.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div dir="rtl">'+u.bands.map((x,i)=>'<p><b>'+i+'/5</b> · '+esc(x)+'</p>').reverse().join('')+'</div></details>'
+ }
+}
+const player=$('player')
+function choose(i){
+ $('track').selectedIndex=i
+ const src='audio/G7-'+modelLetters[m]+'-'+['Listening1','Listening2','Full'][i]+'.mp3'
+ if(player.dataset.key!==src){player.dataset.key=src;player.src=asset(src)}
+}
+function asset(path){return window.media7?.[path]||path}
+$('track').onchange=()=>choose($('track').selectedIndex)
+function renderPaper(){
+ const d=data[m][s]
+ if(!player.dataset.key?.startsWith('audio/G7-'+modelLetters[m]+'-')||player.paused&&s<2&&$('track').selectedIndex!==2)choose(s===1?1:0)
+ $('paper').innerHTML='<div id="tools7"><span id="paperCount"></span><button id="zoom">Zoom · تكبير</button></div><div id="sheet" class="sheet7"><img alt="'+names[s]+'" src="'+asset(d.img)+'"></div>'
+ $('zoom').onclick=()=>$('sheet').classList.toggle('zoom')
+ countPaper()
+}
+function renderAnswers(){
+ const c=current(),d=data[m][s]
+ function place(tag,i,x,y,w,h,o){
+ let el=document.createElement(tag)
+ el.setAttribute('aria-label','Question '+(i+d.first)+(o?' '+o:''))
+ el.dataset.i=i;Object.assign(el.style,{left:x/5.9528+'%',top:y/8.4189+'%',width:w/5.9528+'%',height:h/8.4189+'%'})
+ if(o){el.dataset.opt=o;el.setAttribute('aria-pressed',c.a[i]===o)}
+ else{
+ if(tag==='select')el.innerHTML='<option value=""></option>'+[...'ABCDEF'].map(x=>'<option>'+x+'</option>').join('')
+ if(tag==='textarea')el.style.lineHeight=(s===5?24:25)/5.9528+'cqw'
+ el.value=c.a[i]||''
+ }
+ $('sheet').appendChild(el)
+ el[o?'onclick':'oninput']=()=>{
+ if(o){$('sheet').querySelectorAll('button[data-i="'+i+'"]').forEach(b=>b.setAttribute('aria-pressed',b===el))}
+ c.a[i]=o||el.value;if(c.checked)paused=false;c.checked=false;c.score=null;c.showKey=false;save();countPaper();renderFeedback();updateTop();miniNav()
+ }
+ }
+ if(s<3)for(const [i,o,x,y] of d.pos){
+ let w=[132,55,40][s],h=[30,56,40][s];place('button',i,x-w/2,y-h/2,w,h,o)
+ if(s===0||s===2){let hit=document.createElement('button');hit.type='button';hit.tabIndex=-1;hit.setAttribute('aria-hidden','true');let b=$('sheet').lastChild;Object.assign(hit.style,{left:(s?x+20:x-66)/5.9528+'%',width:(s?105:132)/5.9528+'%',top:(s?y-20:y-70)/8.4189+'%',height:(s?40:55)/8.4189+'%'});hit.onclick=()=>b.click();$('sheet').appendChild(hit)}
+ }
+ else if(s===3)for(let i=0;i<5;i++)place('select',i,127+i*90,730,55,25)
+ else if(s===4)for(let i=0;i<5;i++)place('input',i,38,545+i*47,519,19)
+ else place('textarea',0,39,s===5?443:238,517,s===5?290:502)
+}
+let install
+$('getEQ').onclick=()=>$('eqDialog').showModal()
+$('eqHelp').textContent='يمكنك اختيار التثبيت أو الإضافة إلى الشاشة الرئيسية من قائمة المتصفح عند توفرها.'
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e;$('eqInstall').hidden=false})
+$('eqInstall').hidden=true
+$('eqInstall').onclick=()=>install?.prompt()
+function offline(v){$('offlineStatus').textContent=$('eqCount').textContent=v}
+if(location.protocol==='file:')offline(window.media7?'الملف مستقل دون إنترنت':'افتح من المجلد بعد فك الضغط')
+else if(navigator.serviceWorker){
+ const bar=$('eqBar'),retry=$('eqRetry')
+ retry.onclick=()=>location.reload()
+ const failed=()=>{offline('لم يكتمل الحفظ · أعد المحاولة');retry.style.display='block'}
+ const ready=()=>{bar.value=60;offline('جاهز دون إنترنت ✓');retry.style.display='none'}
+ bar.style.display='block'
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.eq7==='progress'){bar.value=e.data.n;offline('حفظ الملفات '+e.data.n+' / 60')}})
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
+ const worker=reg.installing||reg.waiting||reg.active
+ if(!worker)return failed()
+ const verify=async()=>{if(worker.state==='redundant')return failed()
+ if(worker.state==='activated'){let c=await caches.open('eq7-v20-20261218-02');(await c.keys()).length===60?ready():failed()}}
+ worker.addEventListener('statechange',verify);await verify()
+ }).catch(failed)
+}
+else offline('التخزين دون إنترنت غير متاح')
+renderModels();setView('home')
+document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>player.removeAttribute('data-key')))
+$('skillNav').addEventListener('click',e=>{let b=e.target.closest('[data-skill]');if(b&&+b.dataset.skill<2)choose(+b.dataset.skill)})
+</script></body></html>
